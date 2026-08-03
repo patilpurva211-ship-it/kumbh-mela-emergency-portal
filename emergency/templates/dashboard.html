@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="en">
 
 <head>
@@ -206,46 +205,6 @@ body {
     background: #6366f1;
 }
 
-.icon {
-
-    width: 62px;
-    height: 62px;
-
-    margin:
-        0 auto 13px;
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    border-radius: 18px;
-
-    font-size: 30px;
-
-    box-shadow:
-        0 6px 15px
-        rgba(0,0,0,.06);
-}
-
-.card h2 {
-
-    font-size: 32px;
-
-    color: #1e293b;
-
-    margin-bottom: 6px;
-}
-
-.card p {
-
-    color: #64748b;
-
-    font-size: 13px;
-
-    font-weight: 600;
-}
-
 
 /* ================= CARD COLORS ================= */
 
@@ -283,6 +242,21 @@ body {
 
 .camp::before {
     background: #8b5cf6;
+}
+
+
+/* ================= AI PRIORITY CARD COLORS ================= */
+
+.critical-card::before {
+    background: #ef4444;
+}
+
+.serious-card::before {
+    background: #f97316;
+}
+
+.normal-card::before {
+    background: #22c55e;
 }
 
 
@@ -324,6 +298,37 @@ body {
     background: #ede9fe;
 }
 
+.critical-card .icon {
+    background: #fee2e2;
+}
+
+.serious-card .icon {
+    background: #ffedd5;
+}
+
+.normal-card .icon {
+    background: #dcfce7;
+}
+
+
+.card h2 {
+
+    font-size: 32px;
+
+    color: #1e293b;
+
+    margin-bottom: 6px;
+}
+
+.card p {
+
+    color: #64748b;
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
 
 /* ================= BADGE ================= */
 
@@ -344,6 +349,48 @@ body {
     color: #475569;
 
     background: #f1f5f9;
+}
+
+
+/* ================= AI PRIORITY SECTION ================= */
+
+.priority-section {
+
+    margin-top: 32px;
+
+    padding: 28px;
+
+    background:
+        rgba(255,255,255,.9);
+
+    border-radius: 24px;
+
+    box-shadow:
+        0 10px 30px
+        rgba(30,41,59,.08);
+}
+
+.priority-title {
+
+    text-align: center;
+
+    margin-bottom: 24px;
+}
+
+.priority-title h2 {
+
+    color: #4338ca;
+
+    font-size: 23px;
+
+    margin-bottom: 6px;
+}
+
+.priority-title p {
+
+    color: #64748b;
+
+    font-size: 13px;
 }
 
 
@@ -463,8 +510,7 @@ body {
     background: #ef4444;
 }
 
-.location-card.ambulance-request
-.request-badge {
+.location-card.ambulance-request .request-badge {
 
     background: #f97316;
 }
@@ -487,6 +533,50 @@ body {
 
     color: #1e293b;
 }
+
+
+/* ================= PRIORITY BADGES ================= */
+
+.priority-badge {
+
+    display: inline-block;
+
+    padding: 5px 12px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+
+    font-weight: 800;
+}
+
+.priority-critical {
+
+    color: #991b1b;
+
+    background: #fee2e2;
+
+    border: 1px solid #fecaca;
+}
+
+.priority-serious {
+
+    color: #9a3412;
+
+    background: #ffedd5;
+
+    border: 1px solid #fed7aa;
+}
+
+.priority-normal {
+
+    color: #166534;
+
+    background: #dcfce7;
+
+    border: 1px solid #bbf7d0;
+}
+
 
 .map-btn {
 
@@ -742,6 +832,7 @@ body {
             #4f46e5,
             #7c3aed
         );
+
 }
 
 .admin-btn {
@@ -752,6 +843,7 @@ body {
             #0f172a,
             #334155
         );
+
 }
 
 
@@ -809,6 +901,7 @@ footer {
     }
 
     .location-section,
+    .priority-section,
     .lost-found-section {
         padding: 20px 15px;
     }
@@ -819,523 +912,707 @@ footer {
 
 </head>
 
+
 <body>
 
 <div class="container">
+
 
 <!-- ================= HEADER ================= -->
 
 <div class="header">
 
-```
-<div class="header-icon">
-    🚨
-</div>
+    <div class="header-icon">
+        🚨
+    </div>
 
-<h1>
-    Smart Emergency Response Dashboard
-</h1>
+    <h1>
+        Smart Emergency Response Dashboard
+    </h1>
 
-<p>
-    Kumbh Mela Smart Emergency Assistance System
-</p>
-```
+    <p>
+        Kumbh Mela Smart Emergency Assistance System
+    </p>
 
 </div>
+
 
 <!-- ================= TITLE ================= -->
 
 <div class="section-title">
 
-```
-<h2>
-    📊 Live Emergency Overview
-</h2>
+    <h2>
+        📊 Live Emergency Overview
+    </h2>
 
-<p>
-    Real-time monitoring of emergency services
-</p>
-```
+    <p>
+        Real-time monitoring of emergency services
+    </p>
 
 </div>
+
 
 <!-- ================= DASHBOARD CARDS ================= -->
 
 <div class="cards">
 
-<div class="card total">
 
-```
-<div class="icon">
-    📊
-</div>
+    <div class="card total">
 
-<h2>
-    {{ total_requests }}
-</h2>
+        <div class="icon">
+            📊
+        </div>
 
-<p>
-    Total Emergency Requests
-</p>
+        <h2>
+            {{ total_requests }}
+        </h2>
 
-<span class="badge">
-    All Requests
-</span>
-```
+        <p>
+            Total Emergency Requests
+        </p>
 
-</div>
+        <span class="badge">
+            All Requests
+        </span>
 
-<div class="card sos">
+    </div>
 
-```
-<div class="icon">
-    🚨
-</div>
 
-<h2>
-    {{ sos_requests }}
-</h2>
+    <div class="card sos">
 
-<p>
-    SOS Requests
-</p>
+        <div class="icon">
+            🚨
+        </div>
 
-<span class="badge">
-    Emergency Alerts
-</span>
-```
+        <h2>
+            {{ sos_requests }}
+        </h2>
 
-</div>
+        <p>
+            SOS Requests
+        </p>
 
-<div class="card ambulance">
+        <span class="badge">
+            Emergency Alerts
+        </span>
 
-```
-<div class="icon">
-    🚑
-</div>
+    </div>
 
-<h2>
-    {{ ambulance_requests }}
-</h2>
 
-<p>
-    Ambulance Requests
-</p>
+    <div class="card ambulance">
 
-<span class="badge">
-    Medical Assistance
-</span>
-```
+        <div class="icon">
+            🚑
+        </div>
 
-</div>
+        <h2>
+            {{ ambulance_requests }}
+        </h2>
 
-<div class="card pending">
+        <p>
+            Ambulance Requests
+        </p>
 
-```
-<div class="icon">
-    ⏳
-</div>
+        <span class="badge">
+            Medical Assistance
+        </span>
 
-<h2>
-    {{ pending_requests }}
-</h2>
+    </div>
 
-<p>
-    Pending Requests
-</p>
 
-<span class="badge">
-    Waiting
-</span>
-```
+    <div class="card pending">
 
-</div>
+        <div class="icon">
+            ⏳
+        </div>
 
-<div class="card assigned">
+        <h2>
+            {{ pending_requests }}
+        </h2>
 
-```
-<div class="icon">
-    🚑
-</div>
+        <p>
+            Pending Requests
+        </p>
 
-<h2>
-    {{ assigned_requests }}
-</h2>
+        <span class="badge">
+            Waiting
+        </span>
 
-<p>
-    Assigned Requests
-</p>
+    </div>
 
-<span class="badge">
-    In Progress
-</span>
-```
 
-</div>
+    <div class="card assigned">
 
-<div class="card resolved">
+        <div class="icon">
+            🚑
+        </div>
 
-```
-<div class="icon">
-    ✅
-</div>
+        <h2>
+            {{ assigned_requests }}
+        </h2>
 
-<h2>
-    {{ resolved_requests }}
-</h2>
+        <p>
+            Assigned Requests
+        </p>
 
-<p>
-    Resolved Requests
-</p>
+        <span class="badge">
+            In Progress
+        </span>
 
-<span class="badge">
-    Completed
-</span>
-```
+    </div>
 
-</div>
 
-<div class="card available">
+    <div class="card resolved">
 
-```
-<div class="icon">
-    🚑
-</div>
+        <div class="icon">
+            ✅
+        </div>
 
-<h2>
-    {{ available_ambulances }} /
-    {{ total_ambulances }}
-</h2>
+        <h2>
+            {{ resolved_requests }}
+        </h2>
 
-<p>
-    Available Ambulances
-</p>
+        <p>
+            Resolved Requests
+        </p>
 
-<span class="badge">
-    Available / Total
-</span>
-```
+        <span class="badge">
+            Completed
+        </span>
 
-</div>
+    </div>
 
-<div class="card lost">
 
-```
-<div class="icon">
-    👤🔍
-</div>
+    <div class="card available">
 
-<h2>
-    {{ lost_found_reports }}
-</h2>
+        <div class="icon">
+            🚑
+        </div>
 
-<p>
-    Lost & Found Reports
-</p>
+        <h2>
+            {{ available_ambulances }} /
+            {{ total_ambulances }}
+        </h2>
 
-<span class="badge">
-    Reports
-</span>
-```
+        <p>
+            Available Ambulances
+        </p>
 
-</div>
+        <span class="badge">
+            Available / Total
+        </span>
 
-<div class="card camp">
+    </div>
 
-```
-<div class="icon">
-    🏥
-</div>
 
-<h2>
-    {{ medical_camps_count }}
-</h2>
+    <div class="card lost">
 
-<p>
-    Medical Camps
-</p>
+        <div class="icon">
+            👤🔍
+        </div>
 
-<span class="badge">
-    Active Camps
-</span>
-```
+        <h2>
+            {{ lost_found_reports }}
+        </h2>
+
+        <p>
+            Lost & Found Reports
+        </p>
+
+        <span class="badge">
+            Reports
+        </span>
+
+    </div>
+
+
+    <div class="card camp">
+
+        <div class="icon">
+            🏥
+        </div>
+
+        <h2>
+            {{ medical_camps_count }}
+        </h2>
+
+        <p>
+            Medical Camps
+        </p>
+
+        <span class="badge">
+            Active Camps
+        </span>
+
+    </div>
 
 </div>
 
+
+<!-- ================= AI EMERGENCY PRIORITY ================= -->
+
+<div class="priority-section">
+
+    <div class="priority-title">
+
+        <h2>
+            🤖 AI Emergency Priority Detection
+        </h2>
+
+        <p>
+            AI-based analysis helps administrators identify
+            emergencies that require immediate attention.
+        </p>
+
+    </div>
+
+
+    <div class="cards">
+
+
+        <!-- ================= CRITICAL ================= -->
+
+        <div class="card critical-card">
+
+            <div class="icon">
+                🔴
+            </div>
+
+            <h2>
+                {{ critical_requests }}
+            </h2>
+
+            <p>
+                Critical Emergencies
+            </p>
+
+            <span class="badge">
+                Immediate Attention
+            </span>
+
+        </div>
+
+
+        <!-- ================= SERIOUS ================= -->
+
+        <div class="card serious-card">
+
+            <div class="icon">
+                🟠
+            </div>
+
+            <h2>
+                {{ serious_requests }}
+            </h2>
+
+            <p>
+                Serious Emergencies
+            </p>
+
+            <span class="badge">
+                High Priority
+            </span>
+
+        </div>
+
+
+        <!-- ================= NORMAL ================= -->
+
+        <div class="card normal-card">
+
+            <div class="icon">
+                🟢
+            </div>
+
+            <h2>
+                {{ normal_requests }}
+            </h2>
+
+            <p>
+                Normal Emergencies
+            </p>
+
+            <span class="badge">
+                Standard Priority
+            </span>
+
+        </div>
+
+
+    </div>
+
 </div>
+
 
 <!-- ================= EMERGENCY LOCATIONS ================= -->
 
 <div class="location-section">
 
-<div class="location-title">
+    <div class="location-title">
 
-```
-<h2>
-    📍 Emergency Request Locations
-</h2>
+        <h2>
+            📍 Emergency Request Locations
+        </h2>
 
-<p>
-    Live locations received from SOS and Ambulance requests
-</p>
-```
+        <p>
+            Live locations received from Ambulance requests
+        </p>
+
+    </div>
+
+
+    <div class="location-list">
+
+
+        {% for emergency in emergency_locations %}
+
+
+        <div class="location-card
+        {% if emergency.request_type == 'Ambulance' %}
+        ambulance-request
+        {% endif %}">
+
+
+            <div class="location-header">
+
+
+                <div class="request-type">
+
+                    {% if emergency.request_type == 'SOS' %}
+
+                        🚨 SOS Emergency
+
+                    {% else %}
+
+                        🚑 Ambulance Request
+
+                    {% endif %}
+
+                </div>
+
+
+                <span class="request-badge">
+
+                    {{ emergency.status }}
+
+                </span>
+
+
+            </div>
+
+
+            <div class="location-info">
+
+
+                <p>
+
+                    👤
+
+                    <strong>Name:</strong>
+
+                    {{ emergency.name }}
+
+                </p>
+
+
+                <p>
+
+                    📞
+
+                    <strong>Phone:</strong>
+
+                    {{ emergency.phone }}
+
+                </p>
+
+
+                <!-- ================= EMERGENCY DESCRIPTION ================= -->
+
+                <p>
+
+                    📝
+
+                    <strong>Emergency:</strong>
+
+                    {{ emergency.description }}
+
+                </p>
+
+
+                <!-- ================= AI PRIORITY ================= -->
+
+                <p>
+
+                    🤖
+
+                    <strong>AI Priority:</strong>
+
+                    {% if emergency.priority == 'Critical' %}
+
+                        <span class="priority-badge priority-critical">
+
+                            🔴 Critical
+
+                        </span>
+
+                    {% elif emergency.priority == 'Serious' %}
+
+                        <span class="priority-badge priority-serious">
+
+                            🟠 Serious
+
+                        </span>
+
+                    {% else %}
+
+                        <span class="priority-badge priority-normal">
+
+                            🟢 Normal
+
+                        </span>
+
+                    {% endif %}
+
+                </p>
+
+
+                <p>
+
+                    📍
+
+                    <strong>Latitude:</strong>
+
+                    {{ emergency.latitude }}
+
+                </p>
+
+
+                <p>
+
+                    📍
+
+                    <strong>Longitude:</strong>
+
+                    {{ emergency.longitude }}
+
+                </p>
+
+
+            </div>
+
+
+            <a
+
+                href="https://www.google.com/maps?q={{ emergency.latitude }},{{ emergency.longitude }}"
+
+                target="_blank"
+
+                class="map-btn"
+
+            >
+
+                🗺️ View Location on Google Maps
+
+            </a>
+
+
+        </div>
+
+
+        {% empty %}
+
+
+        <div class="no-location">
+
+            📍 No emergency locations available yet.
+
+            <br><br>
+
+            When a user sends an Ambulance request,
+
+            their location will appear here.
+
+        </div>
+
+
+        {% endfor %}
+
+
+    </div>
 
 </div>
 
-<div class="location-list">
-
-{% for emergency in emergency_locations %}
-
-<div class="location-card
-{% if emergency.request_type == 'Ambulance' %}
-ambulance-request
-{% endif %}">
-
-<div class="location-header">
-
-```
-<div class="request-type">
-
-    {% if emergency.request_type == 'SOS' %}
-
-        🚨 SOS Emergency
-
-    {% else %}
-
-        🚑 Ambulance Request
-
-    {% endif %}
-
-</div>
-
-
-<span class="request-badge">
-
-    {{ emergency.status }}
-
-</span>
-```
-
-</div>
-
-<div class="location-info">
-
-```
-<p>
-    👤
-    <strong>Name:</strong>
-    {{ emergency.name }}
-</p>
-
-<p>
-    📞
-    <strong>Phone:</strong>
-    {{ emergency.phone }}
-</p>
-
-<p>
-    📍
-    <strong>Latitude:</strong>
-    {{ emergency.latitude }}
-</p>
-
-<p>
-    📍
-    <strong>Longitude:</strong>
-    {{ emergency.longitude }}
-</p>
-```
-
-</div>
-
-<a
-href="https://www.google.com/maps?q={{ emergency.latitude }},{{ emergency.longitude }}"
-target="_blank"
-class="map-btn">
-
-```
-🗺️ View Location on Google Maps
-```
-
-</a>
-
-</div>
-
-{% empty %}
-
-<div class="no-location">
-
-```
-📍 No emergency locations available yet.
-
-<br><br>
-
-When a user sends an SOS or Ambulance request,
-their location will appear here.
-```
-
-</div>
-
-{% endfor %}
-
-</div>
-
-</div>
 
 <!-- ================= LOST & FOUND ================= -->
 
 <div class="lost-found-section">
 
-<div class="lost-found-title">
 
-```
-<h2>
-    👤 Lost & Found Person Reports
-</h2>
+    <div class="lost-found-title">
 
-<p>
-    Details of people reported as lost or found
-</p>
-```
+        <h2>
+            👤 Lost & Found Person Reports
+        </h2>
+
+        <p>
+            Details of people reported as lost or found
+        </p>
+
+    </div>
+
+
+    <div class="lost-found-list">
+
+
+        {% for person in lost_found_people %}
+
+
+        <div class="person-card">
+
+
+            <h3>
+
+                {{ person.person_name }}
+
+            </h3>
+
+
+            <p>
+
+                🎂
+
+                <strong>Age:</strong>
+
+                {{ person.age }}
+
+            </p>
+
+
+            <p>
+
+                📍
+
+                <strong>Location:</strong>
+
+                {{ person.location }}
+
+            </p>
+
+
+            <p>
+
+                📝
+
+                <strong>Description:</strong>
+
+                {{ person.description }}
+
+            </p>
+
+
+            {% if person.report_type == "Lost" %}
+
+
+            <span class="report-badge">
+
+                🔴 Lost Person
+
+            </span>
+
+
+            {% else %}
+
+
+            <span class="report-badge found-badge">
+
+                🟢 Found Person
+
+            </span>
+
+
+            {% endif %}
+
+
+        </div>
+
+
+        {% empty %}
+
+
+        <div class="no-location">
+
+            👤 No Lost & Found reports available yet.
+
+            <br><br>
+
+            When a user submits a Lost or Found Person report,
+
+            the details will appear here.
+
+        </div>
+
+
+        {% endfor %}
+
+
+    </div>
 
 </div>
 
-<div class="lost-found-list">
-
-{% for person in lost_found_reports_list %}
-
-<div class="person-card">
-
-<h3>
-
-```
-{{ person.person_name }}
-```
-
-</h3>
-
-<p>
-
-```
-🎂
-<strong>Age:</strong>
-
-{{ person.age }}
-```
-
-</p>
-
-<p>
-
-```
-📍
-<strong>Location:</strong>
-
-{{ person.location }}
-```
-
-</p>
-
-<p>
-
-```
-📝
-<strong>Description:</strong>
-
-{{ person.description }}
-```
-
-</p>
-
-{% if person.report_type == "Lost" %}
-
-<span class="report-badge">
-
-```
-🔴 Lost Person
-```
-
-</span>
-
-{% else %}
-
-<span class="report-badge found-badge">
-
-```
-🟢 Found Person
-```
-
-</span>
-
-{% endif %}
-
-</div>
-
-{% empty %}
-
-<div class="no-location">
-
-```
-👤 No Lost & Found reports available yet.
-
-<br><br>
-
-When a user submits a Lost or Found Person report,
-the details will appear here.
-```
-
-</div>
-
-{% endfor %}
-
-</div>
-
-</div>
 
 <!-- ================= QUICK ACTIONS ================= -->
 
 <div class="actions">
 
-<h3>
-    ⚡ Quick Actions
-</h3>
+    <h3>
+        ⚡ Quick Actions
+    </h3>
 
-<div class="action-buttons">
 
-<a
-href="/"
-class="action-btn home-btn">
+    <div class="action-buttons">
 
-```
-🏠 Emergency Portal
-```
 
-</a>
+        <a
 
-<a
-href="/admin/"
-class="action-btn admin-btn">
+            href="/"
 
-```
-⚙️ Admin Panel
-```
+            class="action-btn home-btn"
 
-</a>
+        >
+
+            🏠 Emergency Portal
+
+        </a>
+
+
+        <a
+
+            href="/admin/"
+
+            class="action-btn admin-btn"
+
+        >
+
+            ⚙️ Admin Panel
+
+        </a>
+
+
+    </div>
 
 </div>
 
-</div>
 
 <!-- ================= FOOTER ================= -->
 
 <footer>
 
-```
-© 2026 Kumbh Mela Emergency Portal |
-Smart Emergency Assistance System
-```
+    © 2026 Kumbh Mela Emergency Portal |
+
+    Smart Emergency Assistance System
 
 </footer>
+
 
 </div>
 

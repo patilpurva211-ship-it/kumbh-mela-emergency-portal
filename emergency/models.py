@@ -10,8 +10,13 @@ class EmergencyRequest(models.Model):
     ]
 
     REQUEST_TYPE_CHOICES = [
-        ('SOS', 'SOS Emergency'),
         ('Ambulance', 'Ambulance Request'),
+    ]
+
+    PRIORITY_CHOICES = [
+        ('Critical', '🔴 Critical'),
+        ('Serious', '🟠 Serious'),
+        ('Normal', '🟢 Normal'),
     ]
 
     name = models.CharField(
@@ -25,7 +30,19 @@ class EmergencyRequest(models.Model):
     request_type = models.CharField(
         max_length=20,
         choices=REQUEST_TYPE_CHOICES,
-        default='SOS'
+        default='Ambulance'
+    )
+
+    # User's Emergency Description
+    description = models.TextField(
+        blank=True
+    )
+
+    # AI Emergency Priority
+    priority = models.CharField(
+        max_length=20,
+        choices=PRIORITY_CHOICES,
+        default='Normal'
     )
 
     latitude = models.CharField(

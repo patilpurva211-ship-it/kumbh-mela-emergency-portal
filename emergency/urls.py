@@ -1,16 +1,73 @@
 from django.urls import path
+
 from . import views
 
+
 urlpatterns = [
-    path('', views.home, name='home'),
 
-    path('sos/', views.sos, name='sos'),
+    # =====================================================
+    # HOME PAGE
+    # =====================================================
 
-    path('ambulance/', views.ambulance, name='ambulance'),
+    path(
+        '',
+        views.home,
+        name='home'
+    ),
 
-    path('lost-found/', views.lost_found, name='lost_found'),
 
-    path('medical-camps/', views.medical_camps, name='medical_camps'),
+    # =====================================================
+    # AMBULANCE REQUEST
+    # =====================================================
 
-    path('dashboard/', views.dashboard, name='dashboard'),
+    path(
+        'ambulance/',
+        views.ambulance,
+        name='ambulance'
+    ),
+
+
+    # =====================================================
+    # FIRST AID GUIDE
+    # =====================================================
+
+    path(
+        'first-aid/',
+        views.first_aid,
+        name='first_aid'
+    ),
+
+
+    # =====================================================
+    # LOST & FOUND
+    # =====================================================
+
+    path(
+        'lost-found/',
+        views.lost_found,
+        name='lost_found'
+    ),
+
+
+    # =====================================================
+    # MEDICAL CAMPS
+    # =====================================================
+
+    path(
+        'medical-camps/',
+        views.medical_camps,
+        name='medical_camps'
+    ),
+
+
+    # =====================================================
+    # ADMIN DASHBOARD
+    # =====================================================
+
+    path(
+        'dashboard/',
+        views.dashboard,
+        name='dashboard'
+    ),
+
 ]

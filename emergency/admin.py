@@ -1,4 +1,5 @@
 from django.contrib import admin
+
 from .models import (
     EmergencyRequest,
     Ambulance,
@@ -8,68 +9,54 @@ from .models import (
 
 
 # =========================================================
-# Emergency Request Admin
+# EMERGENCY REQUEST ADMIN
 # =========================================================
 
 @admin.register(EmergencyRequest)
 class EmergencyRequestAdmin(admin.ModelAdmin):
 
+    # Dashboard मध्ये दिसणारे columns
     list_display = (
+        'id',
         'name',
         'phone',
         'request_type',
+        'priority',
         'status',
         'assigned_ambulance',
         'created_at',
     )
 
+    # Filter options
     list_filter = (
-        'request_type',
+        'priority',
         'status',
+        'request_type',
         'created_at',
     )
 
+    # Search
     search_fields = (
         'name',
         'phone',
+        'description',
     )
 
+    # Admin मध्ये priority आणि status direct change करता येईल
+    list_editable = (
+        'priority',
+        'status',
+        'assigned_ambulance',
+    )
+
+    # Newest requests first
     ordering = (
         '-created_at',
     )
 
-    # Ambulance Assignment Automation
-
-    def save_model(self, request, obj, form, change):
-
-        # If emergency request is resolved,
-        # make the assigned ambulance available again
-
-        if obj.status == 'Resolved' and obj.assigned_ambulance:
-
-            obj.assigned_ambulance.available = True
-            obj.assigned_ambulance.save()
-
-        # If ambulance is assigned,
-        # make it unavailable and set status to Assigned
-
-        elif obj.assigned_ambulance:
-
-            obj.assigned_ambulance.available = False
-            obj.assigned_ambulance.save()
-
-            obj.status = 'Assigned'
-
-        super().save_model(
-            request,
-            obj,
-            form,
-            change
-        )
-
 
 # =========================================================
-# Ambulance Admin
+# AMBULANCE ADMIN
 # =========================================================
 
 @admin.register(Ambulance)
@@ -92,9 +79,13 @@ class AmbulanceAdmin(admin.ModelAdmin):
         'driver_phone',
     )
 
+    list_editable = (
+        'available',
+    )
+
 
 # =========================================================
-# Lost & Found Admin
+# LOST & FOUND ADMIN
 # =========================================================
 
 @admin.register(LostFound)
@@ -103,9 +94,8 @@ class LostFoundAdmin(admin.ModelAdmin):
     list_display = (
         'person_name',
         'age',
-        'report_type',
         'location',
-        'photo',
+        'report_type',
         'created_at',
     )
 
@@ -126,7 +116,7 @@ class LostFoundAdmin(admin.ModelAdmin):
 
 
 # =========================================================
-# Medical Camp Admin
+# MEDICAL CAMP ADMIN
 # =========================================================
 
 @admin.register(MedicalCamp)
@@ -136,9 +126,12 @@ class MedicalCampAdmin(admin.ModelAdmin):
         'name',
         'address',
         'phone',
+        'latitude',
+        'longitude',
     )
 
     search_fields = (
         'name',
         'address',
+        'phone',
     )
