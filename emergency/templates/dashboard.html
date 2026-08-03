@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Emergency Dashboard</title>
+
+<style>
+
+/* ================= GLOBAL ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    padding: 25px;
+    color: #1e293b;
+
+    background:
+        radial-gradient(circle at 10% 10%, rgba(99,102,241,.18), transparent 30%),
+        radial-gradient(circle at 90% 90%, rgba(236,72,153,.15), transparent 30%),
+        linear-gradient(135deg, #f8faff, #eef2ff, #fdf2f8);
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+}
+
+
+/* ================= HEADER ================= */
+
+.header {
+    position: relative;
+    overflow: hidden;
+
+    padding: 32px 25px;
+    margin-bottom: 28px;
+
+    text-align: center;
+    color: white;
+
+    border-radius: 25px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #312e81,
+            #4f46e5,
+            #7c3aed,
+            #be185d
+        );
+
+    box-shadow:
+        0 18px 40px rgba(79,70,229,.28);
+}
+
+.header::before {
+    content: "";
+    position: absolute;
+
+    width: 180px;
+    height: 180px;
+
+    top: -90px;
+    left: -50px;
+
+    background: rgba(255,255,255,.08);
+
+    border-radius: 50%;
+}
+
+.header::after {
+    content: "";
+    position: absolute;
+
+    width: 220px;
+    height: 220px;
+
+    bottom: -120px;
+    right: -50px;
+
+    background: rgba(255,255,255,.08);
+
+    border-radius: 50%;
+}
+
+.header-icon {
+    position: relative;
+    z-index: 1;
+
+    font-size: 52px;
+    margin-bottom: 8px;
+
+    animation: pulse 2s infinite;
+}
+
+.header h1 {
+    position: relative;
+    z-index: 1;
+
+    font-size: 31px;
+    margin-bottom: 7px;
+}
+
+.header p {
+    position: relative;
+    z-index: 1;
+
+    font-size: 14px;
+    color: #e0e7ff;
+}
+
+
+/* ================= SECTION TITLE ================= */
+
+.section-title {
+    text-align: center;
+    margin: 25px 0;
+}
+
+.section-title h2 {
+    color: #4338ca;
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.section-title p {
+    color: #64748b;
+    font-size: 13px;
+}
+
+
+/* ================= DASHBOARD CARDS ================= */
+
+.cards {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 20px;
+}
+
+.card {
+
+    position: relative;
+
+    padding: 24px 18px;
+
+    text-align: center;
+
+    background:
+        rgba(255,255,255,.85);
+
+    border:
+        1px solid
+        rgba(255,255,255,.8);
+
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 10px 30px
+        rgba(30,41,59,.08);
+
+    transition:
+        transform .3s,
+        box-shadow .3s;
+}
+
+.card:hover {
+
+    transform:
+        translateY(-8px);
+
+    box-shadow:
+        0 18px 35px
+        rgba(30,41,59,.15);
+}
+
+.card::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 5px;
+
+    background: #6366f1;
+}
+
+.icon {
+
+    width: 62px;
+    height: 62px;
+
+    margin:
+        0 auto 13px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 18px;
+
+    font-size: 30px;
+
+    box-shadow:
+        0 6px 15px
+        rgba(0,0,0,.06);
+}
+
+.card h2 {
+
+    font-size: 32px;
+
+    color: #1e293b;
+
+    margin-bottom: 6px;
+}
+
+.card p {
+
+    color: #64748b;
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+
+/* ================= CARD COLORS ================= */
+
+.total::before {
+    background: #6366f1;
+}
+
+.sos::before {
+    background: #ef4444;
+}
+
+.ambulance::before {
+    background: #f97316;
+}
+
+.pending::before {
+    background: #eab308;
+}
+
+.assigned::before {
+    background: #0ea5e9;
+}
+
+.resolved::before {
+    background: #22c55e;
+}
+
+.available::before {
+    background: #14b8a6;
+}
+
+.lost::before {
+    background: #ec4899;
+}
+
+.camp::before {
+    background: #8b5cf6;
+}
+
+
+/* ================= ICON COLORS ================= */
+
+.total .icon {
+    background: #eef2ff;
+}
+
+.sos .icon {
+    background: #fee2e2;
+}
+
+.ambulance .icon {
+    background: #ffedd5;
+}
+
+.pending .icon {
+    background: #fef9c3;
+}
+
+.assigned .icon {
+    background: #e0f2fe;
+}
+
+.resolved .icon {
+    background: #dcfce7;
+}
+
+.available .icon {
+    background: #ccfbf1;
+}
+
+.lost .icon {
+    background: #fce7f3;
+}
+
+.camp .icon {
+    background: #ede9fe;
+}
+
+
+/* ================= BADGE ================= */
+
+.badge {
+
+    display: inline-block;
+
+    margin-top: 10px;
+
+    padding: 5px 12px;
+
+    border-radius: 20px;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    color: #475569;
+
+    background: #f1f5f9;
+}
+
+
+/* ================= EMERGENCY LOCATION ================= */
+
+.location-section {
+
+    margin-top: 32px;
+
+    padding: 28px;
+
+    background:
+        rgba(255,255,255,.9);
+
+    border-radius: 24px;
+
+    box-shadow:
+        0 10px 30px
+        rgba(30,41,59,.08);
+}
+
+.location-title {
+
+    text-align: center;
+
+    margin-bottom: 24px;
+}
+
+.location-title h2 {
+
+    color: #4338ca;
+
+    font-size: 23px;
+
+    margin-bottom: 6px;
+}
+
+.location-title p {
+
+    color: #64748b;
+
+    font-size: 13px;
+}
+
+.location-list {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(280px,1fr)
+        );
+
+    gap: 18px;
+}
+
+.location-card {
+
+    padding: 20px;
+
+    background: #f8fafc;
+
+    border:
+        1px solid
+        #e2e8f0;
+
+    border-radius: 17px;
+
+    transition: .3s;
+}
+
+.location-card:hover {
+
+    transform:
+        translateY(-5px);
+
+    box-shadow:
+        0 12px 25px
+        rgba(30,41,59,.10);
+}
+
+.location-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-bottom: 15px;
+}
+
+.request-type {
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    color: #1e293b;
+}
+
+.request-badge {
+
+    padding: 5px 11px;
+
+    border-radius: 20px;
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    color: white;
+
+    background: #ef4444;
+}
+
+.location-card.ambulance-request
+.request-badge {
+
+    background: #f97316;
+}
+
+.location-info {
+
+    margin-bottom: 15px;
+}
+
+.location-info p {
+
+    color: #64748b;
+
+    font-size: 12px;
+
+    margin: 8px 0;
+}
+
+.location-info strong {
+
+    color: #1e293b;
+}
+
+.map-btn {
+
+    display: block;
+
+    width: 100%;
+
+    padding: 11px;
+
+    text-align: center;
+
+    text-decoration: none;
+
+    color: white;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    border-radius: 11px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #4f46e5,
+            #7c3aed
+        );
+
+    transition: .3s;
+}
+
+.map-btn:hover {
+
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        0 8px 18px
+        rgba(79,70,229,.25);
+}
+
+.no-location {
+
+    text-align: center;
+
+    padding: 28px;
+
+    color: #64748b;
+
+    background: #f8fafc;
+
+    border-radius: 15px;
+
+    font-size: 13px;
+}
+
+
+/* ================= LOST & FOUND ================= */
+
+.lost-found-section {
+
+    margin-top: 32px;
+
+    padding: 28px;
+
+    background: rgba(255,255,255,.9);
+
+    border-radius: 24px;
+
+    box-shadow:
+        0 10px 30px
+        rgba(30,41,59,.08);
+}
+
+.lost-found-title {
+
+    text-align: center;
+
+    margin-bottom: 24px;
+}
+
+.lost-found-title h2 {
+
+    color: #db2777;
+
+    font-size: 23px;
+
+    margin-bottom: 6px;
+}
+
+.lost-found-title p {
+
+    color: #64748b;
+
+    font-size: 13px;
+}
+
+.lost-found-list {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(250px,1fr)
+        );
+
+    gap: 18px;
+}
+
+.person-card {
+
+    padding: 20px;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #fff1f2,
+            #fdf2f8
+        );
+
+    border:
+        1px solid
+        #fbcfe8;
+
+    border-radius: 18px;
+
+    transition: .3s;
+}
+
+.person-card:hover {
+
+    transform:
+        translateY(-5px);
+
+    box-shadow:
+        0 12px 25px
+        rgba(219,39,119,.12);
+}
+
+.person-card h3 {
+
+    color: #9d174d;
+
+    font-size: 19px;
+
+    margin-bottom: 8px;
+}
+
+.person-card p {
+
+    color: #64748b;
+
+    font-size: 12px;
+
+    margin: 7px 0;
+}
+
+.report-badge {
+
+    display: inline-block;
+
+    margin-top: 10px;
+
+    padding: 6px 14px;
+
+    border-radius: 20px;
+
+    color: white;
+
+    background: #db2777;
+
+    font-size: 10px;
+
+    font-weight: 700;
+}
+
+.found-badge {
+
+    background: #16a34a;
+}
+
+
+/* ================= QUICK ACTIONS ================= */
+
+.actions {
+
+    margin-top: 32px;
+
+    padding: 25px;
+
+    text-align: center;
+
+    background:
+        rgba(255,255,255,.9);
+
+    border-radius: 22px;
+
+    box-shadow:
+        0 10px 30px
+        rgba(30,41,59,.08);
+}
+
+.actions h3 {
+
+    color: #4338ca;
+
+    margin-bottom: 17px;
+}
+
+.action-buttons {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 14px;
+
+    flex-wrap: wrap;
+}
+
+.action-btn {
+
+    padding: 11px 22px;
+
+    border-radius: 25px;
+
+    text-decoration: none;
+
+    color: white;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    transition: .3s;
+}
+
+.action-btn:hover {
+
+    transform:
+        translateY(-3px)
+        scale(1.03);
+}
+
+.home-btn {
+
+    background:
+        linear-gradient(
+            135deg,
+            #4f46e5,
+            #7c3aed
+        );
+}
+
+.admin-btn {
+
+    background:
+        linear-gradient(
+            135deg,
+            #0f172a,
+            #334155
+        );
+}
+
+
+/* ================= FOOTER ================= */
+
+footer {
+
+    text-align: center;
+
+    margin-top: 25px;
+
+    color: #64748b;
+
+    font-size: 12px;
+}
+
+
+/* ================= ANIMATION ================= */
+
+@keyframes pulse {
+
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.08);
+    }
+
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 850px) {
+
+    .cards {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    body {
+        padding: 15px 10px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+
+    .location-section,
+    .lost-found-section {
+        padding: 20px 15px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- ================= HEADER ================= -->
+
+<div class="header">
+
+```
+<div class="header-icon">
+    🚨
+</div>
+
+<h1>
+    Smart Emergency Response Dashboard
+</h1>
+
+<p>
+    Kumbh Mela Smart Emergency Assistance System
+</p>
+```
+
+</div>
+
+<!-- ================= TITLE ================= -->
+
+<div class="section-title">
+
+```
+<h2>
+    📊 Live Emergency Overview
+</h2>
+
+<p>
+    Real-time monitoring of emergency services
+</p>
+```
+
+</div>
+
+<!-- ================= DASHBOARD CARDS ================= -->
+
+<div class="cards">
+
+<div class="card total">
+
+```
+<div class="icon">
+    📊
+</div>
+
+<h2>
+    {{ total_requests }}
+</h2>
+
+<p>
+    Total Emergency Requests
+</p>
+
+<span class="badge">
+    All Requests
+</span>
+```
+
+</div>
+
+<div class="card sos">
+
+```
+<div class="icon">
+    🚨
+</div>
+
+<h2>
+    {{ sos_requests }}
+</h2>
+
+<p>
+    SOS Requests
+</p>
+
+<span class="badge">
+    Emergency Alerts
+</span>
+```
+
+</div>
+
+<div class="card ambulance">
+
+```
+<div class="icon">
+    🚑
+</div>
+
+<h2>
+    {{ ambulance_requests }}
+</h2>
+
+<p>
+    Ambulance Requests
+</p>
+
+<span class="badge">
+    Medical Assistance
+</span>
+```
+
+</div>
+
+<div class="card pending">
+
+```
+<div class="icon">
+    ⏳
+</div>
+
+<h2>
+    {{ pending_requests }}
+</h2>
+
+<p>
+    Pending Requests
+</p>
+
+<span class="badge">
+    Waiting
+</span>
+```
+
+</div>
+
+<div class="card assigned">
+
+```
+<div class="icon">
+    🚑
+</div>
+
+<h2>
+    {{ assigned_requests }}
+</h2>
+
+<p>
+    Assigned Requests
+</p>
+
+<span class="badge">
+    In Progress
+</span>
+```
+
+</div>
+
+<div class="card resolved">
+
+```
+<div class="icon">
+    ✅
+</div>
+
+<h2>
+    {{ resolved_requests }}
+</h2>
+
+<p>
+    Resolved Requests
+</p>
+
+<span class="badge">
+    Completed
+</span>
+```
+
+</div>
+
+<div class="card available">
+
+```
+<div class="icon">
+    🚑
+</div>
+
+<h2>
+    {{ available_ambulances }} /
+    {{ total_ambulances }}
+</h2>
+
+<p>
+    Available Ambulances
+</p>
+
+<span class="badge">
+    Available / Total
+</span>
+```
+
+</div>
+
+<div class="card lost">
+
+```
+<div class="icon">
+    👤🔍
+</div>
+
+<h2>
+    {{ lost_found_reports }}
+</h2>
+
+<p>
+    Lost & Found Reports
+</p>
+
+<span class="badge">
+    Reports
+</span>
+```
+
+</div>
+
+<div class="card camp">
+
+```
+<div class="icon">
+    🏥
+</div>
+
+<h2>
+    {{ medical_camps_count }}
+</h2>
+
+<p>
+    Medical Camps
+</p>
+
+<span class="badge">
+    Active Camps
+</span>
+```
+
+</div>
+
+</div>
+
+<!-- ================= EMERGENCY LOCATIONS ================= -->
+
+<div class="location-section">
+
+<div class="location-title">
+
+```
+<h2>
+    📍 Emergency Request Locations
+</h2>
+
+<p>
+    Live locations received from SOS and Ambulance requests
+</p>
+```
+
+</div>
+
+<div class="location-list">
+
+{% for emergency in emergency_locations %}
+
+<div class="location-card
+{% if emergency.request_type == 'Ambulance' %}
+ambulance-request
+{% endif %}">
+
+<div class="location-header">
+
+```
+<div class="request-type">
+
+    {% if emergency.request_type == 'SOS' %}
+
+        🚨 SOS Emergency
+
+    {% else %}
+
+        🚑 Ambulance Request
+
+    {% endif %}
+
+</div>
+
+
+<span class="request-badge">
+
+    {{ emergency.status }}
+
+</span>
+```
+
+</div>
+
+<div class="location-info">
+
+```
+<p>
+    👤
+    <strong>Name:</strong>
+    {{ emergency.name }}
+</p>
+
+<p>
+    📞
+    <strong>Phone:</strong>
+    {{ emergency.phone }}
+</p>
+
+<p>
+    📍
+    <strong>Latitude:</strong>
+    {{ emergency.latitude }}
+</p>
+
+<p>
+    📍
+    <strong>Longitude:</strong>
+    {{ emergency.longitude }}
+</p>
+```
+
+</div>
+
+<a
+href="https://www.google.com/maps?q={{ emergency.latitude }},{{ emergency.longitude }}"
+target="_blank"
+class="map-btn">
+
+```
+🗺️ View Location on Google Maps
+```
+
+</a>
+
+</div>
+
+{% empty %}
+
+<div class="no-location">
+
+```
+📍 No emergency locations available yet.
+
+<br><br>
+
+When a user sends an SOS or Ambulance request,
+their location will appear here.
+```
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+<!-- ================= LOST & FOUND ================= -->
+
+<div class="lost-found-section">
+
+<div class="lost-found-title">
+
+```
+<h2>
+    👤 Lost & Found Person Reports
+</h2>
+
+<p>
+    Details of people reported as lost or found
+</p>
+```
+
+</div>
+
+<div class="lost-found-list">
+
+{% for person in lost_found_reports_list %}
+
+<div class="person-card">
+
+<h3>
+
+```
+{{ person.person_name }}
+```
+
+</h3>
+
+<p>
+
+```
+🎂
+<strong>Age:</strong>
+
+{{ person.age }}
+```
+
+</p>
+
+<p>
+
+```
+📍
+<strong>Location:</strong>
+
+{{ person.location }}
+```
+
+</p>
+
+<p>
+
+```
+📝
+<strong>Description:</strong>
+
+{{ person.description }}
+```
+
+</p>
+
+{% if person.report_type == "Lost" %}
+
+<span class="report-badge">
+
+```
+🔴 Lost Person
+```
+
+</span>
+
+{% else %}
+
+<span class="report-badge found-badge">
+
+```
+🟢 Found Person
+```
+
+</span>
+
+{% endif %}
+
+</div>
+
+{% empty %}
+
+<div class="no-location">
+
+```
+👤 No Lost & Found reports available yet.
+
+<br><br>
+
+When a user submits a Lost or Found Person report,
+the details will appear here.
+```
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+<!-- ================= QUICK ACTIONS ================= -->
+
+<div class="actions">
+
+<h3>
+    ⚡ Quick Actions
+</h3>
+
+<div class="action-buttons">
+
+<a
+href="/"
+class="action-btn home-btn">
+
+```
+🏠 Emergency Portal
+```
+
+</a>
+
+<a
+href="/admin/"
+class="action-btn admin-btn">
+
+```
+⚙️ Admin Panel
+```
+
+</a>
+
+</div>
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+```
+© 2026 Kumbh Mela Emergency Portal |
+Smart Emergency Assistance System
+```
+
+</footer>
+
+</div>
+
+</body>
+
+</html>

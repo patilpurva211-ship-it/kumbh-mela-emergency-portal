@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+```
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>Medical Camps | Kumbh Mela</title>
+
+
+<style>
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+
+    body {
+
+        min-height: 100vh;
+
+        color: #1f2937;
+
+        background:
+
+            linear-gradient(
+                135deg,
+                #f8fbff,
+                #eaf7ff,
+                #fff7ed
+            );
+
+        padding-bottom: 40px;
+
+    }
+
+
+    /* =========================
+       HEADER
+    ========================= */
+
+    .hero {
+
+        text-align: center;
+
+        padding: 22px 15px 25px;
+
+        color: white;
+
+        background:
+
+            linear-gradient(
+                135deg,
+                #023e8a,
+                #0077b6,
+                #00b4d8
+            );
+
+        box-shadow:
+
+            0 8px 25px
+            rgba(
+                0,
+                75,
+                120,
+                0.2
+            );
+
+    }
+
+
+    .hero-icon {
+
+        width: 55px;
+
+        height: 55px;
+
+        margin:
+            0 auto 8px;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        border-radius: 16px;
+
+        background:
+            rgba(
+                255,
+                255,
+                255,
+                0.18
+            );
+
+        font-size: 30px;
+
+    }
+
+
+    .hero h1 {
+
+        font-size: 28px;
+
+        margin-bottom: 5px;
+
+    }
+
+
+    .hero p {
+
+        font-size: 13px;
+
+        opacity: 0.9;
+
+    }
+
+
+    /* =========================
+       CONTAINER
+    ========================= */
+
+    .container {
+
+        max-width: 1100px;
+
+        margin:
+            35px auto;
+
+        padding:
+            0 20px;
+
+    }
+
+
+    /* =========================
+       SECTION HEADING
+    ========================= */
+
+    .section-heading {
+
+        text-align: center;
+
+        margin-bottom: 25px;
+
+    }
+
+
+    .section-heading h2 {
+
+        color: #023e8a;
+
+        font-size: 25px;
+
+        margin-bottom: 6px;
+
+    }
+
+
+    .section-heading p {
+
+        color: #64748b;
+
+        font-size: 14px;
+
+    }
+
+
+    .line {
+
+        width: 55px;
+
+        height: 3px;
+
+        margin:
+            12px auto 0;
+
+        border-radius: 10px;
+
+        background: #00b4d8;
+
+    }
+
+
+    /* =========================
+       CAMP GRID
+    ========================= */
+
+    .camp-grid {
+
+        display: grid;
+
+        grid-template-columns:
+
+            repeat(
+                auto-fit,
+                minmax(280px, 1fr)
+            );
+
+        gap: 22px;
+
+    }
+
+
+    /* =========================
+       CAMP CARD
+    ========================= */
+
+    .camp-card {
+
+        background: white;
+
+        padding: 23px;
+
+        border-radius: 18px;
+
+        border-top:
+            5px solid #0077b6;
+
+        box-shadow:
+
+            0 8px 25px
+            rgba(
+                15,
+                23,
+                42,
+                0.10
+            );
+
+        transition: 0.3s;
+
+    }
+
+
+    .camp-card:hover {
+
+        transform:
+            translateY(-7px);
+
+        box-shadow:
+
+            0 15px 35px
+            rgba(
+                15,
+                23,
+                42,
+                0.16
+            );
+
+    }
+
+
+    /* =========================
+       CAMP HEADER
+    ========================= */
+
+    .camp-header {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 13px;
+
+        margin-bottom: 18px;
+
+    }
+
+
+    .camp-icon {
+
+        width: 52px;
+
+        height: 52px;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        border-radius: 15px;
+
+        background: #caf0f8;
+
+        font-size: 27px;
+
+    }
+
+
+    .camp-title h3 {
+
+        color: #023e8a;
+
+        font-size: 19px;
+
+        margin-bottom: 5px;
+
+    }
+
+
+    /* Status */
+
+    .status {
+
+        display: inline-flex;
+
+        align-items: center;
+
+        gap: 5px;
+
+        padding:
+            4px 9px;
+
+        border-radius: 15px;
+
+        background: #dcfce7;
+
+        color: #15803d;
+
+        font-size: 10px;
+
+        font-weight: bold;
+
+    }
+
+
+    .status-dot {
+
+        width: 6px;
+
+        height: 6px;
+
+        background: #22c55e;
+
+        border-radius: 50%;
+
+    }
+
+
+    /* =========================
+       DETAILS
+    ========================= */
+
+    .detail {
+
+        display: flex;
+
+        align-items: center;
+
+        gap: 10px;
+
+        padding: 11px 0;
+
+        border-bottom:
+            1px solid #e5e7eb;
+
+    }
+
+
+    .detail:last-child {
+
+        border-bottom: none;
+
+    }
+
+
+    .detail-icon {
+
+        width: 35px;
+
+        height: 35px;
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        border-radius: 10px;
+
+        background: #f1f5f9;
+
+        font-size: 17px;
+
+    }
+
+
+    .detail-content span {
+
+        display: block;
+
+        color: #94a3b8;
+
+        font-size: 10px;
+
+        margin-bottom: 2px;
+
+    }
+
+
+    .detail-content strong {
+
+        color: #334155;
+
+        font-size: 13px;
+
+    }
+
+
+    /* =========================
+       BUTTONS
+    ========================= */
+
+    .button-group {
+
+        display: grid;
+
+        grid-template-columns:
+            1fr 1fr;
+
+        gap: 10px;
+
+        margin-top: 18px;
+
+    }
+
+
+    .action-btn {
+
+        display: flex;
+
+        align-items: center;
+
+        justify-content: center;
+
+        gap: 5px;
+
+        padding:
+            11px 8px;
+
+        border-radius: 12px;
+
+        color: white;
+
+        text-decoration: none;
+
+        font-size: 12px;
+
+        font-weight: bold;
+
+        transition: 0.3s;
+
+    }
+
+
+    .map-btn {
+
+        background:
+            #0077b6;
+
+    }
+
+
+    .call-btn {
+
+        background:
+            #2a9d8f;
+
+    }
+
+
+    .action-btn:hover {
+
+        transform:
+            translateY(-2px);
+
+        opacity: 0.9;
+
+    }
+
+
+    /* =========================
+       NO CAMPS
+    ========================= */
+
+    .no-camps {
+
+        max-width: 500px;
+
+        margin:
+            0 auto;
+
+        padding: 40px 25px;
+
+        text-align: center;
+
+        background: white;
+
+        border-radius: 20px;
+
+        box-shadow:
+
+            0 10px 30px
+            rgba(
+                0,
+                0,
+                0,
+                0.1
+            );
+
+    }
+
+
+    .no-camps-icon {
+
+        font-size: 55px;
+
+        margin-bottom: 12px;
+
+    }
+
+
+    .no-camps h2 {
+
+        color: #023e8a;
+
+        font-size: 22px;
+
+        margin-bottom: 8px;
+
+    }
+
+
+    .no-camps p {
+
+        color: #64748b;
+
+        font-size: 13px;
+
+    }
+
+
+    /* =========================
+       BACK BUTTON
+    ========================= */
+
+    .back-btn {
+
+        display: block;
+
+        width: fit-content;
+
+        margin:
+            35px auto 0;
+
+        padding:
+            11px 24px;
+
+        color: white;
+
+        text-decoration: none;
+
+        border-radius: 25px;
+
+        font-size: 13px;
+
+        font-weight: bold;
+
+        background:
+
+            linear-gradient(
+                135deg,
+                #9d0208,
+                #d62828
+            );
+
+        transition: 0.3s;
+
+    }
+
+
+    .back-btn:hover {
+
+        transform:
+            translateY(-3px);
+
+    }
+
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer {
+
+        text-align: center;
+
+        margin-top: 40px;
+
+        color: #64748b;
+
+        font-size: 12px;
+
+    }
+
+
+    /* =========================
+       MOBILE
+    ========================= */
+
+    @media
+    (max-width: 600px) {
+
+        .hero h1 {
+
+            font-size: 24px;
+
+        }
+
+
+        .hero p {
+
+            font-size: 12px;
+
+        }
+
+
+        .section-heading h2 {
+
+            font-size: 22px;
+
+        }
+
+
+        .camp-grid {
+
+            grid-template-columns:
+                1fr;
+
+        }
+
+    }
+
+</style>
+```
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="hero">
+
+```
+<div class="hero-icon">
+    🏥
+</div>
+
+
+<h1>
+    Medical Camps
+</h1>
+
+
+<p>
+    Find nearby medical camps and get quick healthcare assistance.
+</p>
+```
+
+</header>
+
+<!-- MAIN -->
+
+<div class="container">
+
+```
+<div class="section-heading">
+
+
+    <h2>
+        🏥 Available Medical Camps
+    </h2>
+
+
+    <p>
+        Find medical assistance and emergency healthcare near you.
+    </p>
+
+
+    <div class="line"></div>
+
+
+</div>
+
+
+{% if camps %}
+
+
+    <div class="camp-grid">
+
+
+        {% for camp in camps %}
+
+
+            <div class="camp-card">
+
+
+                <!-- CAMP HEADER -->
+
+                <div class="camp-header">
+
+
+                    <div class="camp-icon">
+                        🏥
+                    </div>
+
+
+                    <div class="camp-title">
+
+
+                        <h3>
+                            {{ camp.name }}
+                        </h3>
+
+
+                        <span class="status">
+
+                            <span class="status-dot"></span>
+
+                            Available
+
+                        </span>
+
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- DETAILS -->
+
+                <div class="detail">
+
+
+                    <div class="detail-icon">
+                        📍
+                    </div>
+
+
+                    <div class="detail-content">
+
+
+                        <span>
+                            LOCATION
+                        </span>
+
+
+                        <strong>
+                            {{ camp.address }}
+                        </strong>
+
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="detail">
+
+
+                    <div class="detail-icon">
+                        📞
+                    </div>
+
+
+                    <div class="detail-content">
+
+
+                        <span>
+                            CONTACT
+                        </span>
+
+
+                        <strong>
+                            {{ camp.phone }}
+                        </strong>
+
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- BUTTONS -->
+
+                <div class="button-group">
+
+
+                    <a
+                        href="https://www.google.com/maps/search/?api=1&query={{ camp.latitude }},{{ camp.longitude }}"
+                        target="_blank"
+                        class="action-btn map-btn"
+                    >
+
+                        🗺️ View Location
+
+                    </a>
+
+
+                    <a
+                        href="tel:{{ camp.phone }}"
+                        class="action-btn call-btn"
+                    >
+
+                        📞 Call Camp
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+
+        {% endfor %}
+
+
+    </div>
+
+
+{% else %}
+
+
+    <div class="no-camps">
+
+
+        <div class="no-camps-icon">
+            🏥
+        </div>
+
+
+        <h2>
+            No Medical Camps Available
+        </h2>
+
+
+        <p>
+            Medical camp information will be available soon.
+        </p>
+
+
+    </div>
+
+
+{% endif %}
+
+
+<!-- BACK -->
+
+<a
+    href="/"
+    class="back-btn"
+>
+
+    ← Back to Emergency Portal
+
+</a>
+```
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+```
+© 2026 Kumbh Mela Emergency Portal
+|
+Smart Emergency Assistance System
+```
+
+</footer>
+
+</body>
+
+</html>

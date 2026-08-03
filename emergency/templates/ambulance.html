@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+```
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>Request Ambulance | Kumbh Mela Emergency Portal</title>
+
+<style>
+
+    /* ================= GLOBAL ================= */
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+
+    /* ================= BODY ================= */
+
+    body {
+
+        min-height: 100vh;
+
+        display: flex;
+
+        justify-content: center;
+
+        align-items: center;
+
+        padding: 20px 15px;
+
+        background:
+
+            linear-gradient(
+                rgba(247, 127, 0, 0.10),
+                rgba(214, 40, 40, 0.14)
+            ),
+
+            linear-gradient(
+                135deg,
+                #fff7ed,
+                #ffe0b2
+            );
+
+    }
+
+
+    /* ================= MAIN CARD ================= */
+
+    .container {
+
+        width: 100%;
+
+        max-width: 450px;
+
+        background:
+            rgba(255, 255, 255, 0.97);
+
+        padding:
+            25px
+            28px;
+
+        border-radius: 20px;
+
+        box-shadow:
+            0 12px 30px
+            rgba(0, 0, 0, 0.16);
+
+        text-align: center;
+
+        border-top:
+            5px solid
+            #f77f00;
+
+        animation:
+            slideUp 0.6s ease;
+
+    }
+
+
+    /* ================= ANIMATION ================= */
+
+    @keyframes slideUp {
+
+        from {
+
+            opacity: 0;
+
+            transform:
+                translateY(25px);
+
+        }
+
+        to {
+
+            opacity: 1;
+
+            transform:
+                translateY(0);
+
+        }
+
+    }
+
+
+    /* ================= AMBULANCE ICON ================= */
+
+    .icon {
+
+        width: 72px;
+
+        height: 72px;
+
+        margin:
+            0 auto 10px;
+
+        display: flex;
+
+        justify-content: center;
+
+        align-items: center;
+
+        font-size: 42px;
+
+        background:
+
+            linear-gradient(
+                135deg,
+                #fff3e0,
+                #ffe0b2
+            );
+
+        border-radius: 50%;
+
+        box-shadow:
+            0 6px 16px
+            rgba(247, 127, 0, 0.22);
+
+        animation:
+            pulse 2s infinite;
+
+    }
+
+
+    /* ================= ICON ANIMATION ================= */
+
+    @keyframes pulse {
+
+        0% {
+            transform: scale(1);
+        }
+
+        50% {
+            transform: scale(1.06);
+        }
+
+        100% {
+            transform: scale(1);
+        }
+
+    }
+
+
+    /* ================= HEADING ================= */
+
+    h1 {
+
+        color:
+            #d62828;
+
+        font-size:
+            26px;
+
+        margin-bottom:
+            6px;
+
+        font-weight:
+            800;
+
+    }
+
+
+    /* ================= SUBTITLE ================= */
+
+    .subtitle {
+
+        color:
+            #666;
+
+        margin-bottom:
+            20px;
+
+        font-size:
+            13px;
+
+        line-height:
+            1.5;
+
+    }
+
+
+    /* ================= FORM ================= */
+
+    .form-group {
+
+        text-align:
+            left;
+
+        margin-bottom:
+            14px;
+
+    }
+
+
+    /* ================= LABEL ================= */
+
+    label {
+
+        display:
+            block;
+
+        font-weight:
+            700;
+
+        color:
+            #333;
+
+        margin-bottom:
+            5px;
+
+        font-size:
+            13px;
+
+    }
+
+
+    /* ================= INPUT ================= */
+
+    input[type="text"] {
+
+        width:
+            100%;
+
+        padding:
+            11px 13px;
+
+        border:
+            1.5px solid
+            #e5e7eb;
+
+        border-radius:
+            10px;
+
+        font-size:
+            13px;
+
+        outline:
+            none;
+
+        background:
+            #fafafa;
+
+        transition:
+            all 0.3s ease;
+
+    }
+
+
+    input[type="text"]:focus {
+
+        border-color:
+            #f77f00;
+
+        background:
+            white;
+
+        box-shadow:
+
+            0 0 0 3px
+            rgba(247, 127, 0, 0.10);
+
+    }
+
+
+    input[type="text"]::placeholder {
+
+        color:
+            #999;
+
+    }
+
+
+    /* ================= LOCATION ================= */
+
+    .location {
+
+        background:
+            #f8f9fa;
+
+        padding:
+            11px 13px;
+
+        border-radius:
+            10px;
+
+        margin-bottom:
+            16px;
+
+        color:
+            #555;
+
+        font-size:
+            12px;
+
+        border:
+            1px solid
+            #eee;
+
+    }
+
+
+    /* ================= AMBULANCE BUTTON ================= */
+
+    .ambulance-button {
+
+        width:
+            100%;
+
+        padding:
+            12px;
+
+        background:
+
+            linear-gradient(
+                135deg,
+                #f77f00,
+                #d62828
+            );
+
+        color:
+            white;
+
+        border:
+            none;
+
+        border-radius:
+            11px;
+
+        font-size:
+            15px;
+
+        font-weight:
+            800;
+
+        cursor:
+            pointer;
+
+        box-shadow:
+
+            0 6px 15px
+            rgba(214, 40, 40, 0.25);
+
+        transition:
+            all 0.3s ease;
+
+    }
+
+
+    .ambulance-button:hover {
+
+        transform:
+            translateY(-2px);
+
+        box-shadow:
+
+            0 9px 20px
+            rgba(214, 40, 40, 0.35);
+
+    }
+
+
+    .ambulance-button:active {
+
+        transform:
+            scale(0.98);
+
+    }
+
+
+    /* ================= EMERGENCY NOTE ================= */
+
+    .emergency-note {
+
+        margin-top:
+            15px;
+
+        padding:
+            9px 11px;
+
+        background:
+            #fff3cd;
+
+        color:
+            #856404;
+
+        border-radius:
+            8px;
+
+        font-size:
+            11px;
+
+        line-height:
+            1.4;
+
+        border:
+            1px solid
+            #ffeeba;
+
+    }
+
+
+    /* ================= BACK BUTTON ================= */
+
+    .back-button {
+
+        display:
+            inline-block;
+
+        margin-top:
+            15px;
+
+        text-decoration:
+            none;
+
+        color:
+            #666;
+
+        font-size:
+            12px;
+
+        font-weight:
+            700;
+
+        transition:
+            0.3s;
+
+    }
+
+
+    .back-button:hover {
+
+        color:
+            #d62828;
+
+    }
+
+
+    /* ================= MOBILE ================= */
+
+    @media (max-width: 600px) {
+
+        body {
+
+            padding:
+                15px;
+
+        }
+
+        .container {
+
+            max-width:
+                100%;
+
+            padding:
+                22px
+                20px;
+
+        }
+
+        h1 {
+
+            font-size:
+                23px;
+
+        }
+
+        .icon {
+
+            width:
+                65px;
+
+            height:
+                65px;
+
+            font-size:
+                38px;
+
+        }
+
+    }
+
+</style>
+```
+
+</head>
+
+<body>
+
+```
+<!-- ================= MAIN CARD ================= -->
+
+<div class="container">
+
+
+    <!-- ================= AMBULANCE ICON ================= -->
+
+    <div class="icon">
+
+        🚑
+
+    </div>
+
+
+    <!-- ================= HEADING ================= -->
+
+    <h1>
+
+        Request Ambulance
+
+    </h1>
+
+
+    <p class="subtitle">
+
+        Get quick emergency medical transportation
+        during Kumbh Mela.
+
+    </p>
+
+
+    <!-- ================= FORM ================= -->
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+
+        <!-- ================= NAME ================= -->
+
+        <div class="form-group">
+
+            <label>
+
+                👤 Your Name
+
+            </label>
+
+            <input
+
+                type="text"
+
+                name="name"
+
+                placeholder="Enter your full name"
+
+                required
+
+            >
+
+        </div>
+
+
+        <!-- ================= PHONE ================= -->
+
+        <div class="form-group">
+
+            <label>
+
+                📞 Phone Number
+
+            </label>
+
+            <input
+
+                type="text"
+
+                name="phone"
+
+                placeholder="Enter your mobile number"
+
+                required
+
+            >
+
+        </div>
+
+
+        <!-- ================= LOCATION ================= -->
+
+        <div
+            class="location"
+            id="locationStatus"
+        >
+
+            📍 Detecting your current location...
+
+        </div>
+
+
+        <!-- ================= HIDDEN LOCATION ================= -->
+
+        <input
+
+            type="hidden"
+
+            name="latitude"
+
+            id="latitude"
+
+        >
+
+        <input
+
+            type="hidden"
+
+            name="longitude"
+
+            id="longitude"
+
+        >
+
+
+        <!-- ================= SUBMIT ================= -->
+
+        <button
+
+            type="submit"
+
+            class="ambulance-button"
+
+        >
+
+            🚑 REQUEST AMBULANCE
+
+        </button>
+
+
+    </form>
+
+
+    <!-- ================= EMERGENCY NOTE ================= -->
+
+    <div class="emergency-note">
+
+        ⚠️ Your name, phone number and location
+        will be shared with emergency services.
+
+    </div>
+
+
+    <!-- ================= BACK ================= -->
+
+    <a
+
+        href="/"
+
+        class="back-button"
+
+    >
+
+        ← Back to Emergency Portal
+
+    </a>
+
+
+</div>
+
+
+<!-- ================= LOCATION SCRIPT ================= -->
+
+<script>
+
+
+    if (navigator.geolocation) {
+
+
+        navigator.geolocation.getCurrentPosition(
+
+
+            function(position) {
+
+
+                document.getElementById("latitude").value =
+
+                    position.coords.latitude;
+
+
+                document.getElementById("longitude").value =
+
+                    position.coords.longitude;
+
+
+                document.getElementById("locationStatus").innerHTML =
+
+                    "📍 Your location has been detected successfully.";
+
+
+            },
+
+
+            function(error) {
+
+
+                document.getElementById("locationStatus").innerHTML =
+
+                    "❌ Unable to access your location. Please allow location permission.";
+
+
+            }
+
+
+        );
+
+
+    }
+
+
+    else {
+
+
+        document.getElementById("locationStatus").innerHTML =
+
+            "❌ Location service is not supported by your browser.";
+
+
+    }
+
+
+</script>
+```
+
+</body>
+
+</html>
