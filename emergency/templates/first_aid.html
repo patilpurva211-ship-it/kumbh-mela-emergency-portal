@@ -1,895 +1,732 @@
 <!DOCTYPE html>
-
 <html lang="en">
 
 <head>
 
-```
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
 
-<meta name="viewport"
-      content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-<title>
-    AI First Aid Guide | Kumbh Mela Emergency Portal
-</title>
-
-<style>
-
-    /* ================= GLOBAL ================= */
-
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-        font-family: "Segoe UI", Arial, sans-serif;
-    }
+    <title>AI First Aid Guide | Kumbh Mela Emergency Portal</title>
 
 
-    /* ================= BODY ================= */
+    <style>
 
-    body {
+        /* ================= GLOBAL ================= */
 
-        min-height: 100vh;
-
-        display: flex;
-
-        justify-content: center;
-
-        align-items: center;
-
-        padding: 20px 15px;
-
-        color: #1e293b;
-
-        background:
-
-            radial-gradient(
-                circle at 10% 10%,
-                rgba(99,102,241,.15),
-                transparent 30%
-            ),
-
-            radial-gradient(
-                circle at 90% 90%,
-                rgba(236,72,153,.12),
-                transparent 30%
-            ),
-
-            linear-gradient(
-                135deg,
-                #f8faff,
-                #eef2ff,
-                #fdf2f8
-            );
-
-    }
-
-
-    /* ================= MAIN CONTAINER ================= */
-
-    .container {
-
-        width: 100%;
-
-        max-width: 600px;
-
-        background:
-            rgba(255,255,255,.96);
-
-        padding: 25px;
-
-        border-radius: 22px;
-
-        box-shadow:
-            0 20px 50px
-            rgba(30,41,59,.12);
-
-        animation:
-            slideUp .6s ease;
-
-    }
-
-
-    /* ================= ANIMATION ================= */
-
-    @keyframes slideUp {
-
-        from {
-
-            opacity: 0;
-
-            transform:
-                translateY(25px);
-
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
         }
 
-        to {
 
-            opacity: 1;
-
-            transform:
-                translateY(0);
-
-        }
-
-    }
-
-
-    /* ================= HEADER ================= */
-
-    .header {
-
-        text-align: center;
-
-        margin-bottom: 20px;
-
-    }
-
-
-    .icon {
-
-        width: 65px;
-
-        height: 65px;
-
-        margin:
-            0 auto 10px;
-
-        display: flex;
-
-        align-items: center;
-
-        justify-content: center;
-
-        font-size: 36px;
-
-        border-radius: 50%;
-
-        background:
-
-            linear-gradient(
-                135deg,
-                #eef2ff,
-                #e0e7ff
-            );
-
-        box-shadow:
-
-            0 8px 20px
-            rgba(79,70,229,.15);
-
-    }
-
-
-    .header h1 {
-
-        color: #4338ca;
-
-        font-size: 26px;
-
-        margin-bottom: 6px;
-
-    }
-
-
-    .header p {
-
-        color: #64748b;
-
-        font-size: 12px;
-
-        line-height: 1.5;
-
-    }
-
-
-    /* ================= SEARCH BOX ================= */
-
-    .search-box {
-
-        padding: 20px;
-
-        border-radius: 16px;
-
-        background:
-            #f8fafc;
-
-        border:
-            1px solid
-            #e2e8f0;
-
-    }
-
-
-    .search-box label {
-
-        display: block;
-
-        color: #334155;
-
-        font-size: 13px;
-
-        font-weight: 700;
-
-        margin-bottom: 7px;
-
-    }
-
-
-    .search-row {
-
-        display: flex;
-
-        gap: 8px;
-
-    }
-
-
-    .search-row input {
-
-        flex: 1;
-
-        padding: 11px 13px;
-
-        border:
-            1.5px solid
-            #cbd5e1;
-
-        border-radius: 10px;
-
-        outline: none;
-
-        font-size: 13px;
-
-        background: white;
-
-        transition: .3s;
-
-    }
-
-
-    .search-row input:focus {
-
-        border-color:
-            #6366f1;
-
-        box-shadow:
-
-            0 0 0 3px
-            rgba(99,102,241,.12);
-
-    }
-
-
-    .search-btn {
-
-        padding:
-            11px 17px;
-
-        border: none;
-
-        border-radius: 10px;
-
-        color: white;
-
-        background:
-
-            linear-gradient(
-                135deg,
-                #4f46e5,
-                #7c3aed
-            );
-
-        font-size: 12px;
-
-        font-weight: 700;
-
-        cursor: pointer;
-
-        transition: .3s;
-
-    }
-
-
-    .search-btn:hover {
-
-        transform:
-            translateY(-2px);
-
-        box-shadow:
-
-            0 8px 18px
-            rgba(79,70,229,.25);
-
-    }
-
-
-    /* ================= EXAMPLE ================= */
-
-    .example {
-
-        margin-top: 10px;
-
-        color: #64748b;
-
-        font-size: 10px;
-
-    }
-
-
-    /* ================= RESULT ================= */
-
-    .result {
-
-        margin-top: 20px;
-
-        padding: 20px;
-
-        border-radius: 16px;
-
-        background:
-            linear-gradient(
-                135deg,
-                #f0fdf4,
-                #ecfdf5
-            );
-
-        border:
-            1px solid
-            #bbf7d0;
-
-        animation:
-            fadeIn .5s ease;
-
-    }
-
-
-    @keyframes fadeIn {
-
-        from {
-
-            opacity: 0;
-
-        }
-
-        to {
-
-            opacity: 1;
-
-        }
-
-    }
-
-
-    /* ================= RESULT HEADER ================= */
-
-    .result-header {
-
-        display: flex;
-
-        justify-content: space-between;
-
-        align-items: center;
-
-        gap: 10px;
-
-        flex-wrap: wrap;
-
-        margin-bottom: 12px;
-
-    }
-
-
-    .result h2 {
-
-        color: #166534;
-
-        font-size: 18px;
-
-    }
-
-
-    /* ================= EMERGENCY NAME ================= */
-
-    .emergency-name {
-
-        display: inline-block;
-
-        padding:
-            5px 10px;
-
-        border-radius: 20px;
-
-        color: #4338ca;
-
-        background: #eef2ff;
-
-        font-size: 11px;
-
-        font-weight: 700;
-
-    }
-
-
-    /* ================= PRIORITY ================= */
-
-    .priority {
-
-        display: inline-block;
-
-        padding:
-            6px 12px;
-
-        border-radius: 20px;
-
-        font-size: 11px;
-
-        font-weight: 800;
-
-    }
-
-
-    .priority-critical {
-
-        color: #991b1b;
-
-        background: #fee2e2;
-
-        border:
-            1px solid
-            #fecaca;
-
-    }
-
-
-    .priority-serious {
-
-        color: #92400e;
-
-        background: #fef3c7;
-
-        border:
-            1px solid
-            #fde68a;
-
-    }
-
-
-    .priority-normal {
-
-        color: #166534;
-
-        background: #dcfce7;
-
-        border:
-            1px solid
-            #bbf7d0;
-
-    }
-
-
-    /* ================= AI BADGE ================= */
-
-    .ai-badge {
-
-        display: inline-block;
-
-        margin-top: 10px;
-
-        padding:
-            5px 10px;
-
-        border-radius: 20px;
-
-        color: #3730a3;
-
-        background: #e0e7ff;
-
-        border:
-            1px solid
-            #c7d2fe;
-
-        font-size: 10px;
-
-        font-weight: 700;
-
-    }
-
-
-    /* ================= GUIDANCE ================= */
-
-    .guidance-title {
-
-        margin-top: 16px;
-
-        margin-bottom: 10px;
-
-        color: #334155;
-
-        font-size: 14px;
-
-        font-weight: 700;
-
-    }
-
-
-    .result ul {
-
-        padding-left: 18px;
-
-    }
-
-
-    .result li {
-
-        color: #334155;
-
-        font-size: 12px;
-
-        line-height: 1.6;
-
-        margin-bottom: 6px;
-
-    }
-
-
-    /* ================= WARNING ================= */
-
-    .warning {
-
-        margin-top: 15px;
-
-        padding: 10px 12px;
-
-        border-radius: 9px;
-
-        color: #92400e;
-
-        background: #fffbeb;
-
-        border:
-            1px solid
-            #fde68a;
-
-        font-size: 10px;
-
-        line-height: 1.5;
-
-    }
-
-
-    /* ================= NO RESULT ================= */
-
-    .no-result {
-
-        margin-top: 20px;
-
-        padding: 17px;
-
-        text-align: center;
-
-        border-radius: 13px;
-
-        color: #991b1b;
-
-        background: #fef2f2;
-
-        border:
-            1px solid
-            #fecaca;
-
-        font-size: 12px;
-
-    }
-
-
-    /* ================= BACK BUTTON ================= */
-
-    .back-button {
-
-        display: block;
-
-        width: fit-content;
-
-        margin:
-            20px auto 0;
-
-        padding:
-            9px 18px;
-
-        text-decoration: none;
-
-        color: white;
-
-        background:
-
-            linear-gradient(
-                135deg,
-                #4f46e5,
-                #7c3aed
-            );
-
-        border-radius: 20px;
-
-        font-size: 11px;
-
-        font-weight: 700;
-
-        transition: .3s;
-
-    }
-
-
-    .back-button:hover {
-
-        transform:
-            translateY(-2px);
-
-        box-shadow:
-            0 8px 18px
-            rgba(79,70,229,.25);
-
-    }
-
-
-    /* ================= MOBILE ================= */
-
-    @media (max-width: 600px) {
+        /* ================= BODY ================= */
 
         body {
 
-            padding:
-                15px 10px;
+            min-height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 20px 15px;
+
+            color: #1e293b;
+
+            background:
+
+                radial-gradient(
+                    circle at 10% 10%,
+                    rgba(99,102,241,.15),
+                    transparent 30%
+                ),
+
+                radial-gradient(
+                    circle at 90% 90%,
+                    rgba(236,72,153,.12),
+                    transparent 30%
+                ),
+
+                linear-gradient(
+                    135deg,
+                    #f8faff,
+                    #eef2ff,
+                    #fdf2f8
+                );
 
         }
 
+
+        /* ================= MAIN CARD ================= */
 
         .container {
 
-            padding:
-                20px 16px;
+            width: 100%;
+
+            max-width: 550px;
+
+            background:
+                rgba(255,255,255,.96);
+
+            padding: 25px;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 15px 35px
+                rgba(30,41,59,.12);
+
+            animation:
+                slideUp .6s ease;
 
         }
 
+
+        /* ================= ANIMATION ================= */
+
+        @keyframes slideUp {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(20px);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+
+            }
+
+        }
+
+
+        /* ================= HEADER ================= */
+
+        .header {
+
+            text-align: center;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        /* ================= ICON ================= */
+
+        .icon {
+
+            width: 60px;
+
+            height: 60px;
+
+            margin:
+                0 auto 10px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 32px;
+
+            border-radius: 50%;
+
+            background:
+
+                linear-gradient(
+                    135deg,
+                    #eef2ff,
+                    #e0e7ff
+                );
+
+            box-shadow:
+
+                0 6px 15px
+                rgba(79,70,229,.15);
+
+        }
+
+
+        /* ================= HEADER TITLE ================= */
 
         .header h1 {
 
-            font-size:
-                22px;
+            color: #4338ca;
+
+            font-size: 25px;
+
+            margin-bottom: 6px;
 
         }
 
+
+        .header p {
+
+            color: #64748b;
+
+            font-size: 12px;
+
+            line-height: 1.5;
+
+        }
+
+
+        /* ================= SEARCH BOX ================= */
+
+        .search-box {
+
+            padding: 18px;
+
+            border-radius: 15px;
+
+            background:
+                #f8fafc;
+
+            border:
+                1px solid
+                #e2e8f0;
+
+        }
+
+
+        /* ================= LABEL ================= */
+
+        .search-box label {
+
+            display: block;
+
+            color: #334155;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            margin-bottom: 7px;
+
+        }
+
+
+        /* ================= SEARCH ROW ================= */
 
         .search-row {
 
-            flex-direction:
-                column;
+            display: flex;
+
+            gap: 8px;
 
         }
 
+
+        /* ================= INPUT ================= */
+
+        .search-row input {
+
+            flex: 1;
+
+            min-width: 0;
+
+            padding: 11px 13px;
+
+            border:
+                1.5px solid
+                #cbd5e1;
+
+            border-radius: 10px;
+
+            outline: none;
+
+            font-size: 13px;
+
+            background: white;
+
+            transition: .3s;
+
+        }
+
+
+        .search-row input:focus {
+
+            border-color:
+                #6366f1;
+
+            box-shadow:
+
+                0 0 0 3px
+                rgba(99,102,241,.12);
+
+        }
+
+
+        /* ================= SEARCH BUTTON ================= */
 
         .search-btn {
 
-            width:
-                100%;
+            padding:
+                10px 16px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            color: white;
+
+            background:
+
+                linear-gradient(
+                    135deg,
+                    #4f46e5,
+                    #7c3aed
+                );
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: .3s;
+
+            white-space: nowrap;
 
         }
 
 
-        .result-header {
+        .search-btn:hover {
 
-            flex-direction:
-                column;
+            transform:
+                translateY(-2px);
 
-            align-items:
-                flex-start;
+            box-shadow:
+
+                0 6px 15px
+                rgba(79,70,229,.25);
 
         }
 
-    }
 
-</style>
-```
+        /* ================= EXAMPLE ================= */
+
+        .example {
+
+            margin-top: 9px;
+
+            color: #64748b;
+
+            font-size: 10px;
+
+        }
+
+
+        /* ================= RESULT ================= */
+
+        .result {
+
+            margin-top: 18px;
+
+            padding: 18px;
+
+            border-radius: 15px;
+
+            background:
+
+                linear-gradient(
+                    135deg,
+                    #f0fdf4,
+                    #ecfdf5
+                );
+
+            border:
+                1px solid
+                #bbf7d0;
+
+            animation:
+                fadeIn .5s ease;
+
+        }
+
+
+        /* ================= FADE ANIMATION ================= */
+
+        @keyframes fadeIn {
+
+            from {
+
+                opacity: 0;
+
+            }
+
+            to {
+
+                opacity: 1;
+
+            }
+
+        }
+
+
+        /* ================= RESULT TITLE ================= */
+
+        .result h2 {
+
+            color: #166534;
+
+            font-size: 17px;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        /* ================= EMERGENCY NAME ================= */
+
+        .emergency-name {
+
+            display: inline-block;
+
+            padding:
+                5px 10px;
+
+            margin-bottom: 10px;
+
+            border-radius: 20px;
+
+            color: #4338ca;
+
+            background:
+                #eef2ff;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+        }
+
+
+        /* ================= RESULT LIST ================= */
+
+        .result ul {
+
+            padding-left: 18px;
+
+        }
+
+
+        .result li {
+
+            color: #334155;
+
+            font-size: 12px;
+
+            line-height: 1.6;
+
+            margin-bottom: 6px;
+
+        }
+
+
+        /* ================= WARNING ================= */
+
+        .warning {
+
+            margin-top: 14px;
+
+            padding:
+                10px 12px;
+
+            border-radius: 9px;
+
+            color: #92400e;
+
+            background:
+                #fffbeb;
+
+            border:
+                1px solid
+                #fde68a;
+
+            font-size: 10px;
+
+            line-height: 1.5;
+
+        }
+
+
+        /* ================= NO RESULT ================= */
+
+        .no-result {
+
+            margin-top: 18px;
+
+            padding: 16px;
+
+            text-align: center;
+
+            border-radius: 13px;
+
+            color: #991b1b;
+
+            background:
+                #fef2f2;
+
+            border:
+                1px solid
+                #fecaca;
+
+            font-size: 12px;
+
+        }
+
+
+        /* ================= BACK BUTTON ================= */
+
+        .back-button {
+
+            display: block;
+
+            width: fit-content;
+
+            margin:
+                18px auto 0;
+
+            padding:
+                9px 17px;
+
+            text-decoration: none;
+
+            color: white;
+
+            background:
+
+                linear-gradient(
+                    135deg,
+                    #4f46e5,
+                    #7c3aed
+                );
+
+            border-radius: 20px;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            transition: .3s;
+
+        }
+
+
+        .back-button:hover {
+
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+
+                0 6px 15px
+                rgba(79,70,229,.25);
+
+        }
+
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 600px) {
+
+            body {
+
+                padding:
+                    15px 10px;
+
+            }
+
+
+            .container {
+
+                max-width: 100%;
+
+                padding:
+                    20px 15px;
+
+            }
+
+
+            .header h1 {
+
+                font-size:
+                    22px;
+
+            }
+
+
+            .search-row {
+
+                flex-direction:
+                    column;
+
+            }
+
+
+            .search-btn {
+
+                width:
+                    100%;
+
+            }
+
+        }
+
+    </style>
 
 </head>
 
+
 <body>
+
 
 <div class="container">
 
-```
-<!-- ================= HEADER ================= -->
 
-<div class="header">
+    <!-- ================= HEADER ================= -->
 
-
-    <div class="icon">
-
-        🩹
-
-    </div>
+    <div class="header">
 
 
-    <h1>
+        <div class="icon">
 
-        AI First Aid Guide
-
-    </h1>
-
-
-    <p>
-
-        Enter your emergency type or symptoms to get
-
-        basic first-aid guidance and precautions.
-
-    </p>
-
-
-</div>
-
-
-<!-- ================= SEARCH FORM ================= -->
-
-<div class="search-box">
-
-
-    <form method="POST">
-
-
-        {% csrf_token %}
-
-
-        <label>
-
-            📝 Enter Your Emergency Type
-
-        </label>
-
-
-        <div class="search-row">
-
-
-            <input
-
-                type="text"
-
-                name="emergency_type"
-
-                placeholder="Example: bleeding, burn, fracture..."
-
-                value="{{ emergency_input }}"
-
-                required
-
-            >
-
-
-            <button
-
-                type="submit"
-
-                class="search-btn"
-
-            >
-
-                🔍 Get First Aid
-
-            </button>
-
+            🩹
 
         </div>
 
 
-        <p class="example">
+        <h1>
 
-            Examples:
+            AI First Aid Guide
 
-            Bleeding • Burn • Fracture •
+        </h1>
 
-            Chest Pain • Fever • Dizziness
+
+        <p>
+
+            Enter your emergency type to get
+
+            basic first-aid guidance and precautions.
 
         </p>
 
 
-    </form>
+    </div>
 
 
-</div>
+    <!-- ================= SEARCH FORM ================= -->
+
+    <div class="search-box">
 
 
-<!-- ================= RESULT ================= -->
-
-{% if result %}
+        <form method="POST">
 
 
-<div class="result">
+            {% csrf_token %}
 
 
-    <div class="result-header">
+            <label>
+
+                📝 Enter Your Emergency Type
+
+            </label>
+
+
+            <div class="search-row">
+
+
+                <input
+
+                    type="text"
+
+                    name="emergency_type"
+
+                    placeholder="Example: bleeding, burn, fracture..."
+
+                    value="{{ emergency_input|default:'' }}"
+
+                    required
+
+                >
+
+
+                <button
+
+                    type="submit"
+
+                    class="search-btn"
+
+                >
+
+                    🔍 Get First Aid
+
+                </button>
+
+
+            </div>
+
+
+            <p class="example">
+
+                Examples:
+
+                Bleeding • Burn • Fracture •
+
+                Chest Pain • Fever • Dizziness
+
+            </p>
+
+
+        </form>
+
+
+    </div>
+
+
+    <!-- ================= FIRST AID RESULT ================= -->
+
+    {% if result %}
+
+
+    <div class="result">
 
 
         <h2>
 
-            🩹 {{ result.category }}
+            🩹 Basic First Aid Guidance
 
         </h2>
 
 
-        {% if result.priority == "Critical" %}
+        <span class="emergency-name">
 
-            <span class="priority priority-critical">
+            Emergency:
 
-                🔴 Critical Priority
+            {{ result.category }}
 
-            </span>
-
-
-        {% elif result.priority == "Serious" %}
-
-            <span class="priority priority-serious">
-
-                🟠 Serious Priority
-
-            </span>
+        </span>
 
 
-        {% else %}
-
-            <span class="priority priority-normal">
-
-                🟢 Normal Priority
-
-            </span>
-
-        {% endif %}
+        <ul>
 
 
-    </div>
-
-
-    <!-- ================= USER INPUT ================= -->
-
-    <span class="emergency-name">
-
-        Emergency:
-
-        {{ emergency_input }}
-
-    </span>
-
-
-    <!-- ================= AI BADGE ================= -->
-
-    {% if result.ai_generated %}
-
-        <div>
-
-            <span class="ai-badge">
-
-                🤖 AI Generated Guidance by Gemini
-
-            </span>
-
-        </div>
-
-    {% endif %}
-
-
-    <!-- ================= GUIDANCE ================= -->
-
-    <div class="guidance-title">
-
-        🩺 Basic First-Aid Instructions
-
-    </div>
-
-
-    <ul>
-
-
-        {% for step in result.guidance %}
+            {% for step in result.guidance %}
 
 
             <li>
@@ -899,77 +736,71 @@
             </li>
 
 
-        {% endfor %}
+            {% endfor %}
 
 
-    </ul>
+        </ul>
 
 
-    <!-- ================= WARNING ================= -->
+        <div class="warning">
 
-    <div class="warning">
+            ⚠️ <strong>Important:</strong>
 
-        ⚠️ <strong>Important:</strong>
+            This guide provides only basic first-aid information.
 
-        This guide provides only basic first-aid information.
+            It is not a substitute for professional medical care.
 
-        It is not a substitute for professional medical care.
+            For serious or life-threatening emergencies,
 
-        For serious or life-threatening emergencies,
+            contact emergency medical services immediately.
 
-        contact emergency medical services immediately.
+        </div>
+
 
     </div>
 
 
+    {% endif %}
+
+
+    <!-- ================= NO RESULT ================= -->
+
+    {% if not result and emergency_input %}
+
+
+    <div class="no-result">
+
+        ❌ Sorry, first-aid guidance was not found
+
+        for "{{ emergency_input }}".
+
+        <br><br>
+
+        Please try another emergency type.
+
+    </div>
+
+
+    {% endif %}
+
+
+    <!-- ================= BACK BUTTON ================= -->
+
+    <a
+
+        href="/"
+
+        class="back-button"
+
+    >
+
+        🏠 Back to Emergency Portal
+
+    </a>
+
+
 </div>
 
-
-{% elif emergency_input %}
-
-
-<!-- ================= NO RESULT ================= -->
-
-<div class="no-result">
-
-    ❌ No first-aid guidance could be generated.
-
-    <br><br>
-
-    Please try describing your emergency differently.
-
-    <br><br>
-
-    Example:
-
-    <strong>
-
-        "I have sudden severe pain in my shoulder and I cannot move my arm"
-
-    </strong>
-
-</div>
-
-
-{% endif %}
-
-
-<!-- ================= BACK BUTTON ================= -->
-
-<a
-
-    href="{% url 'home' %}"
-
-    class="back-button"
-
->
-
-    🏠 Back to Emergency Portal
-
-</a>
-```
-
-</div>
 
 </body>
 
