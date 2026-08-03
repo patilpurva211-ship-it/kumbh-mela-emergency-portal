@@ -56,7 +56,6 @@ def detect_emergency_priority(description):
         'severe bleeding',
         'uncontrolled bleeding',
         'blood loss',
-        '大量 bleeding',
 
         # Major accidents
         'major accident',
@@ -175,14 +174,18 @@ def detect_emergency_priority(description):
         'विषबाधा'
     ]
 
-    # Check Critical
+    # Critical first
     for keyword in critical_keywords:
+
         if keyword in description:
+
             return 'Critical'
 
-    # Check Serious
+    # Serious next
     for keyword in serious_keywords:
+
         if keyword in description:
+
             return 'Serious'
 
     # Default
@@ -190,7 +193,7 @@ def detect_emergency_priority(description):
 
 
 # =========================================================
-# FIRST AID EMERGENCY DATABASE
+# FIRST AID DATABASE
 # =========================================================
 
 FIRST_AID_DATABASE = {
@@ -226,28 +229,21 @@ FIRST_AID_DATABASE = {
             'bad headache',
             'mild headache',
             'sudden headache',
-            'throbbing headache',
             'migraine',
-            'head is hurting',
             'my head hurts',
             'डोके दुखत',
             'डोकेदुखी',
             'डोकं दुखत',
             'डोकं दुखतं',
-            'डोक्याला दुखत',
-            'डोक्यात दुखत',
-            'डोके खूप दुखत',
-            'डोकं खूप दुखत',
-            'डोक्यात वेदना',
-            'डोक्याला वेदना'
+            'डोक्याला दुखत'
         ],
         'title': 'Headache',
         'guidance': [
             'Move to a quiet and comfortable place and allow the person to rest.',
             'Encourage the person to drink water if they are fully conscious and able to drink.',
             'Avoid bright lights, loud noise, and strenuous physical activity.',
-            'Do not take or give medicines unless they are normally prescribed or recommended by a healthcare professional.',
-            'Seek urgent medical help if the headache is sudden and extremely severe, follows a head injury, or occurs with confusion, weakness, difficulty speaking, seizures, or loss of consciousness.'
+            'Do not take or give medicines unless recommended by a healthcare professional.',
+            'Seek urgent medical help if the headache is sudden and extremely severe or occurs with confusion, weakness, seizures, or loss of consciousness.'
         ]
     },
 
@@ -338,67 +334,6 @@ FIRST_AID_DATABASE = {
             'Avoid excessive physical activity.',
             'Monitor for dizziness, weakness, or reduced urination.',
             'Seek medical help for severe dehydration, confusion, fainting, or inability to drink.'
-        ]
-    },
-
-    'foot_injury': {
-        'keywords': [
-            'foot injury',
-            'foot pain',
-            'injured foot',
-            'hurt my foot',
-            'पायाला दुखापत',
-            'पाय दुखतो',
-            'पायाला लागले'
-        ],
-        'title': 'Foot Injury',
-        'guidance': [
-            'Rest the injured foot.',
-            'Avoid putting unnecessary weight on it.',
-            'Apply a cold pack wrapped in cloth to reduce swelling.',
-            'Elevate the foot if comfortable.',
-            'Seek medical attention if there is severe pain, deformity, or inability to walk.'
-        ]
-    },
-
-    'hand_injury': {
-        'keywords': [
-            'hand injury',
-            'hand pain',
-            'injured hand',
-            'hurt my hand',
-            'हाताला दुखापत',
-            'हात दुखतो',
-            'हाताला लागले'
-        ],
-        'title': 'Hand Injury',
-        'guidance': [
-            'Rest the injured hand.',
-            'Apply a cold pack wrapped in cloth for swelling.',
-            'Keep the hand elevated if comfortable.',
-            'Avoid unnecessary movement if a fracture is suspected.',
-            'Seek medical attention for severe pain, deformity, numbness, or inability to move the hand.'
-        ]
-    },
-
-    'leg_injury': {
-        'keywords': [
-            'leg injury',
-            'leg pain',
-            'injured leg',
-            'hurt my leg',
-            'पायाला दुखापत',
-            'पाय दुखतो',
-            'पायाला लागले',
-            'पायात दुखत'
-        ],
-        'title': 'Leg Injury',
-        'guidance': [
-            'Rest the injured leg.',
-            'Avoid unnecessary walking or putting weight on the injured area.',
-            'Apply a cold pack wrapped in cloth to reduce swelling.',
-            'Elevate the leg if comfortable.',
-            'Seek medical attention for severe pain, deformity, or inability to walk.'
         ]
     },
 
@@ -504,63 +439,6 @@ FIRST_AID_DATABASE = {
             'Allow them to rest and avoid sudden standing.',
             'If they are fully conscious, small amounts of water may be given.',
             'Seek medical help if dizziness is severe, repeated, or associated with chest pain, weakness, or loss of consciousness.'
-        ]
-    },
-
-    'fainting': {
-        'keywords': [
-            'fainting',
-            'fainted',
-            'passed out',
-            'lost consciousness',
-            'बेशुद्ध पड',
-            'शुद्ध हरपली'
-        ],
-        'title': 'Fainting',
-        'guidance': [
-            'Lay the person flat on their back.',
-            'If there is no suspected injury, raise their legs slightly.',
-            'Loosen tight clothing and allow fresh air.',
-            'Check that they are breathing normally.',
-            'If they do not regain consciousness quickly or are not breathing normally, seek emergency medical help immediately.'
-        ]
-    },
-
-    'nose_bleeding': {
-        'keywords': [
-            'nose bleeding',
-            'nose bleed',
-            'blood from nose',
-            'nose blood',
-            'नाकातून रक्त',
-            'नाकातून रक्त येत'
-        ],
-        'title': 'Nose Bleeding',
-        'guidance': [
-            'Sit upright and lean slightly forward.',
-            'Pinch the soft part of the nose continuously for about 10 to 15 minutes.',
-            'Breathe through the mouth.',
-            'Do not tilt the head backward.',
-            'Seek medical help if bleeding is heavy or does not stop.'
-        ]
-    },
-
-    'head_injury': {
-        'keywords': [
-            'head injury',
-            'head चोट',
-            'hit on head',
-            'head bleeding',
-            'डोक्याला दुखापत',
-            'डोक्याला मार'
-        ],
-        'title': 'Head Injury',
-        'guidance': [
-            'Keep the person still and calm.',
-            'Do not move the neck unnecessarily.',
-            'Apply gentle pressure around a minor bleeding wound using clean cloth unless a skull injury is suspected.',
-            'Monitor the person for vomiting, confusion, worsening headache, or loss of consciousness.',
-            'Seek urgent medical attention for significant head injuries.'
         ]
     },
 
@@ -776,23 +654,6 @@ FIRST_AID_DATABASE = {
         ]
     },
 
-    'ear_problem': {
-        'keywords': [
-            'ear pain',
-            'ear bleeding',
-            'something in ear',
-            'कान दुखत',
-            'कानातून रक्त'
-        ],
-        'title': 'Ear Problem',
-        'guidance': [
-            'Do not insert objects into the ear.',
-            'Keep the person comfortable.',
-            'Do not attempt to remove a deeply stuck object.',
-            'Seek medical attention for bleeding, severe pain, or foreign objects.'
-        ]
-    },
-
     'stomach_pain': {
         'keywords': [
             'stomach pain',
@@ -811,29 +672,12 @@ FIRST_AID_DATABASE = {
         ]
     },
 
-    'back_pain': {
-        'keywords': [
-            'back pain',
-            'back injury',
-            'पाठ दुखत',
-            'पाठीला दुखापत'
-        ],
-        'title': 'Back Pain / Injury',
-        'guidance': [
-            'Help the person find a comfortable position.',
-            'Avoid unnecessary lifting or twisting.',
-            'If the injury followed a major accident, avoid moving the person unless necessary for immediate safety.',
-            'Seek medical attention for severe pain, weakness, numbness, or loss of bladder or bowel control.'
-        ]
-    },
-
     'seizure': {
         'keywords': [
             'seizure',
             'seizures',
             'fits',
             'convulsion',
-            'fit आली',
             'फिट',
             'झटका आला'
         ],
@@ -867,84 +711,6 @@ FIRST_AID_DATABASE = {
         ]
     },
 
-    'sprain': {
-        'keywords': [
-            'sprain',
-            'twisted ankle',
-            'twisted leg',
-            'ankle injury',
-            'घोटा मुरगळला',
-            'पाय मुरगळला'
-        ],
-        'title': 'Sprain',
-        'guidance': [
-            'Rest the injured area.',
-            'Apply a cold pack wrapped in cloth to reduce swelling.',
-            'Elevate the injured limb if comfortable.',
-            'Avoid putting unnecessary weight on the injured area.',
-            'Seek medical help if there is severe pain, deformity, or inability to use the limb.'
-        ]
-    },
-
-    'diabetes': {
-        'keywords': [
-            'diabetes',
-            'diabetic',
-            'low sugar',
-            'high sugar',
-            'blood sugar',
-            'मधुमेह',
-            'शुगर कमी',
-            'शुगर जास्त'
-        ],
-        'title': 'Diabetes-Related Emergency',
-        'guidance': [
-            'If the person is conscious and able to swallow, follow their prescribed diabetes emergency plan.',
-            'If they appear confused, unconscious, or unable to swallow, do not give food or drink by mouth.',
-            'Keep the person safe and monitor their condition.',
-            'Seek urgent medical assistance for severe symptoms or loss of consciousness.'
-        ]
-    },
-
-    'pregnancy': {
-        'keywords': [
-            'pregnant',
-            'pregnancy',
-            'pregnancy bleeding',
-            'pregnancy pain',
-            'गर्भवती',
-            'गर्भधारणा',
-            'गर्भावस्था'
-        ],
-        'title': 'Pregnancy Emergency',
-        'guidance': [
-            'Help the person rest in a comfortable position.',
-            'Keep them calm and avoid unnecessary movement.',
-            'Do not give medicines unless advised by a healthcare professional.',
-            'Seek urgent medical care for heavy bleeding, severe abdominal pain, seizures, or loss of consciousness.',
-            'Contact emergency medical services when symptoms are severe.'
-        ]
-    },
-
-    'tooth_injury': {
-        'keywords': [
-            'tooth injury',
-            'broken tooth',
-            'tooth knocked out',
-            'दात तुटला',
-            'दात पडला',
-            'दाताला दुखापत'
-        ],
-        'title': 'Tooth Injury',
-        'guidance': [
-            'Rinse the mouth gently with clean water.',
-            'Apply clean gauze to control bleeding.',
-            'For a knocked-out permanent tooth, handle it carefully by the crown and seek urgent dental care.',
-            'Do not scrub the tooth root.',
-            'Seek professional dental treatment as soon as possible.'
-        ]
-    },
-
     'minor_injury': {
         'keywords': [
             'minor injury',
@@ -966,7 +732,7 @@ FIRST_AID_DATABASE = {
 
 
 # =========================================================
-# SAFE GENERIC EMERGENCY GUIDANCE
+# SAFE GENERIC GUIDANCE
 # =========================================================
 
 SAFE_GENERIC_GUIDANCE = [
@@ -985,7 +751,7 @@ SAFE_GENERIC_GUIDANCE = [
 
 
 # =========================================================
-# GEMINI AI FALLBACK
+# GEMINI AI
 # =========================================================
 
 def get_ai_emergency_response(emergency_description):
@@ -997,6 +763,9 @@ def get_ai_emergency_response(emergency_description):
     )
 
     if not api_key:
+
+        print('Gemini Error: GEMINI_API_KEY is missing.')
+
         return None
 
     api_url = (
@@ -1006,18 +775,18 @@ def get_ai_emergency_response(emergency_description):
     )
 
     prompt = f"""
-You are an emergency first-aid assistant for a public emergency assistance portal.
+You are an emergency first-aid assistant.
 
-Analyze the following user's emergency description:
+User emergency description:
 
 "{emergency_description}"
 
 Return ONLY valid JSON.
 
-The JSON must contain exactly these fields:
+Format:
 
 {{
-    "category": "short emergency category name",
+    "category": "short emergency category",
     "priority": "Critical, Serious, or Normal",
     "guidance": [
         "basic safe first-aid instruction 1",
@@ -1030,36 +799,49 @@ The JSON must contain exactly these fields:
 
 Rules:
 
-1. Do not provide a medical diagnosis.
-2. Provide only basic first-aid guidance.
-3. Do not recommend risky procedures.
-4. Do not prescribe medicines or give medication doses.
-5. If the situation may be life-threatening, set priority to "Critical".
-6. If urgent medical attention may be needed, set priority to "Serious".
-7. Otherwise use "Normal".
-8. Always advise emergency medical help when appropriate.
-9. Keep guidance simple and practical.
-10. Return JSON only. Do not use Markdown code fences.
+1. Do not diagnose.
+2. Give only basic first-aid guidance.
+3. Do not prescribe medicines.
+4. Do not provide medication doses.
+5. Life-threatening situations must be Critical.
+6. Urgent situations must be Serious.
+7. Otherwise use Normal.
+8. Recommend emergency medical help when appropriate.
+9. Keep instructions simple and safe.
+10. Return JSON only.
 """
 
     payload = {
+
         'contents': [
+
             {
                 'parts': [
+
                     {
                         'text': prompt
                     }
+
                 ]
             }
+
         ]
+
     }
 
     try:
+
+        print('Sending request to Gemini...')
 
         response = requests.post(
             api_url,
             json=payload,
             timeout=15
+        )
+
+        print(
+            'Gemini HTTP Status:',
+            response.status_code
         )
 
         response.raise_for_status()
@@ -1068,15 +850,38 @@ Rules:
 
         ai_text = (
             response_data
-            .get('candidates', [{}])[0]
-            .get('content', {})
-            .get('parts', [{}])[0]
-            .get('text', '')
+            .get(
+                'candidates',
+                [{}]
+            )[0]
+            .get(
+                'content',
+                {}
+            )
+            .get(
+                'parts',
+                [{}]
+            )[0]
+            .get(
+                'text',
+                ''
+            )
         ).strip()
 
+        print(
+            'Gemini Raw Response:',
+            ai_text
+        )
+
         if not ai_text:
+
+            print(
+                'Gemini Error: Empty response.'
+            )
+
             return None
 
+        # Remove Markdown code fences
         ai_text = ai_text.replace(
             '```json',
             ''
@@ -1109,6 +914,7 @@ Rules:
             'Serious',
             'Normal'
         ]:
+
             priority = detect_emergency_priority(
                 emergency_description
             )
@@ -1117,27 +923,62 @@ Rules:
             guidance,
             list
         ) or not guidance:
+
             return None
 
         guidance = [
+
             str(item).strip()
+
             for item in guidance
+
             if str(item).strip()
+
         ]
 
         if not guidance:
+
             return None
 
+        print(
+            'Gemini AI Response Successful!'
+        )
+
         return {
-            'category': str(category).strip(),
-            'priority': priority,
-            'guidance': guidance
+
+            'category':
+                str(category).strip(),
+
+            'priority':
+                priority,
+
+            'guidance':
+                guidance
+
         }
+
+    except requests.exceptions.RequestException as e:
+
+        print(
+            'Gemini API Request Error:',
+            str(e)
+        )
+
+        return None
+
+    except json.JSONDecodeError as e:
+
+        print(
+            'Gemini JSON Error:',
+            str(e)
+        )
+
+        return None
 
     except Exception as e:
 
         print(
-            'Gemini AI Error:',
+            'Gemini Unexpected Error:',
             str(e)
         )
 
@@ -1151,6 +992,7 @@ Rules:
 def first_aid(request):
 
     result = None
+
     emergency_input = ''
 
     if request.method == 'POST':
@@ -1163,38 +1005,81 @@ def first_aid(request):
         if not emergency_input:
 
             result = {
-                'category': 'Emergency Information',
+
+                'category':
+                    'Emergency Information',
+
                 'guidance': [
+
                     'Please describe your emergency or symptoms.',
+
                     'If you are experiencing a serious or life-threatening emergency, seek emergency medical assistance immediately.'
+
                 ],
-                'priority': 'Normal'
+
+                'priority':
+                    'Normal',
+
+                'ai_generated':
+                    False
+
             }
 
         else:
 
             search_text = emergency_input.lower()
 
+            # =================================================
+            # FIRST CHECK LOCAL DATABASE
+            # =================================================
+
             for category, data in FIRST_AID_DATABASE.items():
+
+                matched = False
 
                 for keyword in data['keywords']:
 
                     if keyword.lower() in search_text:
 
                         result = {
-                            'category': data['title'],
-                            'guidance': data['guidance'],
-                            'priority': detect_emergency_priority(
-                                emergency_input
-                            )
+
+                            'category':
+                                data['title'],
+
+                            'guidance':
+                                data['guidance'],
+
+                            'priority':
+                                detect_emergency_priority(
+                                    emergency_input
+                                ),
+
+                            'ai_generated':
+                                False
+
                         }
+
+                        matched = True
 
                         break
 
-                if result:
+                if matched:
+
                     break
 
+            # =================================================
+            # IF DATABASE MATCH NOT FOUND -> GEMINI
+            # =================================================
+
             if not result:
+
+                print(
+                    'No local database match found.'
+                )
+
+                print(
+                    'Calling Gemini AI...'
+                )
 
                 ai_result = get_ai_emergency_response(
                     emergency_input
@@ -1203,30 +1088,60 @@ def first_aid(request):
                 if ai_result:
 
                     result = {
-                        'category': ai_result['category'],
-                        'guidance': ai_result['guidance'],
-                        'priority': ai_result['priority'],
-                        'ai_generated': True
+
+                        'category':
+                            ai_result['category'],
+
+                        'guidance':
+                            ai_result['guidance'],
+
+                        'priority':
+                            ai_result['priority'],
+
+                        'ai_generated':
+                            True
+
                     }
 
                 else:
 
                     result = {
-                        'category': 'Emergency Information',
-                        'guidance': SAFE_GENERIC_GUIDANCE,
-                        'priority': detect_emergency_priority(
-                            emergency_input
-                        ),
-                        'ai_generated': False
+
+                        'category':
+                            'Emergency Information',
+
+                        'guidance':
+                            SAFE_GENERIC_GUIDANCE,
+
+                        'priority':
+                            detect_emergency_priority(
+                                emergency_input
+                            ),
+
+                        'ai_generated':
+                            False,
+
+                        'ai_error':
+                            True
+
                     }
 
     return render(
+
         request,
+
         'first_aid.html',
+
         {
-            'result': result,
-            'emergency_input': emergency_input
+
+            'result':
+                result,
+
+            'emergency_input':
+                emergency_input
+
         }
+
     )
 
 
@@ -1243,7 +1158,7 @@ def home(request):
 
 
 # =========================================================
-# AMBULANCE REQUEST + AI PRIORITY
+# AMBULANCE REQUEST
 # =========================================================
 
 def ambulance(request):
@@ -1276,20 +1191,31 @@ def ambulance(request):
         )
 
         EmergencyRequest.objects.create(
+
             name=name,
+
             phone=phone,
+
             request_type='Ambulance',
+
             description=description,
+
             priority=priority,
+
             latitude=latitude,
+
             longitude=longitude
+
         )
 
         messages.success(
+
             request,
+
             f'🚑 Ambulance Request Sent Successfully! '
             f'Emergency Priority: {priority}. '
             f'Emergency assistance has been notified.'
+
         )
 
         return redirect(
@@ -1335,18 +1261,28 @@ def lost_found(request):
         )
 
         LostFound.objects.create(
+
             person_name=person_name,
+
             age=age,
+
             description=description,
+
             location=location,
+
             report_type=report_type,
+
             photo=photo
+
         )
 
         messages.success(
+
             request,
+
             '✅ Lost & Found Report Submitted Successfully! '
             'Admin has received your report.'
+
         )
 
         return redirect(
@@ -1368,11 +1304,16 @@ def medical_camps(request):
     camps = MedicalCamp.objects.all()
 
     return render(
+
         request,
+
         'medical_camps.html',
+
         {
-            'camps': camps
+            'camps':
+                camps
         }
+
     )
 
 
@@ -1385,103 +1326,160 @@ def medical_camps(request):
 )
 def dashboard(request):
 
-    # Total Requests
-    total_requests = EmergencyRequest.objects.count()
-
-    # Ambulance Requests
-    ambulance_requests = EmergencyRequest.objects.filter(
-        request_type='Ambulance'
-    ).count()
-
-    # Priority
-    critical_requests = EmergencyRequest.objects.filter(
-        priority='Critical'
-    ).count()
-
-    serious_requests = EmergencyRequest.objects.filter(
-        priority='Serious'
-    ).count()
-
-    normal_requests = EmergencyRequest.objects.filter(
-        priority='Normal'
-    ).count()
-
-    # Status
-    pending_requests = EmergencyRequest.objects.filter(
-        status='Pending'
-    ).count()
-
-    assigned_requests = EmergencyRequest.objects.filter(
-        status='Assigned'
-    ).count()
-
-    resolved_requests = EmergencyRequest.objects.filter(
-        status='Resolved'
-    ).count()
-
-    # Ambulances
-    available_ambulances = Ambulance.objects.filter(
-        available=True
-    ).count()
-
-    total_ambulances = Ambulance.objects.count()
-
-    # Lost & Found
-    lost_found_reports = LostFound.objects.count()
-
-    # Medical Camps
-    medical_camps_count = MedicalCamp.objects.count()
-
-    # Emergency Locations
-    emergency_locations = (
-        EmergencyRequest.objects
-        .exclude(latitude__isnull=True)
-        .exclude(longitude__isnull=True)
-        .exclude(latitude='')
-        .exclude(longitude='')
-        .order_by('-created_at')
+    total_requests = (
+        EmergencyRequest.objects.count()
     )
 
-    # Lost & Found People
+    ambulance_requests = (
+        EmergencyRequest.objects.filter(
+            request_type='Ambulance'
+        ).count()
+    )
+
+    critical_requests = (
+        EmergencyRequest.objects.filter(
+            priority='Critical'
+        ).count()
+    )
+
+    serious_requests = (
+        EmergencyRequest.objects.filter(
+            priority='Serious'
+        ).count()
+    )
+
+    normal_requests = (
+        EmergencyRequest.objects.filter(
+            priority='Normal'
+        ).count()
+    )
+
+    pending_requests = (
+        EmergencyRequest.objects.filter(
+            status='Pending'
+        ).count()
+    )
+
+    assigned_requests = (
+        EmergencyRequest.objects.filter(
+            status='Assigned'
+        ).count()
+    )
+
+    resolved_requests = (
+        EmergencyRequest.objects.filter(
+            status='Resolved'
+        ).count()
+    )
+
+    available_ambulances = (
+        Ambulance.objects.filter(
+            available=True
+        ).count()
+    )
+
+    total_ambulances = (
+        Ambulance.objects.count()
+    )
+
+    lost_found_reports = (
+        LostFound.objects.count()
+    )
+
+    medical_camps_count = (
+        MedicalCamp.objects.count()
+    )
+
+    emergency_locations = (
+
+        EmergencyRequest.objects
+
+        .exclude(
+            latitude__isnull=True
+        )
+
+        .exclude(
+            longitude__isnull=True
+        )
+
+        .exclude(
+            latitude=''
+        )
+
+        .exclude(
+            longitude=''
+        )
+
+        .order_by(
+            '-created_at'
+        )
+
+    )
+
     lost_found_people = (
-        LostFound.objects.all()
-        .order_by('-created_at')
+
+        LostFound.objects
+
+        .all()
+
+        .order_by(
+            '-created_at'
+        )
+
     )
 
     context = {
 
-        'total_requests': total_requests,
+        'total_requests':
+            total_requests,
 
-        'ambulance_requests': ambulance_requests,
+        'ambulance_requests':
+            ambulance_requests,
 
-        'critical_requests': critical_requests,
+        'critical_requests':
+            critical_requests,
 
-        'serious_requests': serious_requests,
+        'serious_requests':
+            serious_requests,
 
-        'normal_requests': normal_requests,
+        'normal_requests':
+            normal_requests,
 
-        'pending_requests': pending_requests,
+        'pending_requests':
+            pending_requests,
 
-        'assigned_requests': assigned_requests,
+        'assigned_requests':
+            assigned_requests,
 
-        'resolved_requests': resolved_requests,
+        'resolved_requests':
+            resolved_requests,
 
-        'available_ambulances': available_ambulances,
+        'available_ambulances':
+            available_ambulances,
 
-        'total_ambulances': total_ambulances,
+        'total_ambulances':
+            total_ambulances,
 
-        'lost_found_reports': lost_found_reports,
+        'lost_found_reports':
+            lost_found_reports,
 
-        'medical_camps_count': medical_camps_count,
+        'medical_camps_count':
+            medical_camps_count,
 
-        'emergency_locations': emergency_locations,
+        'emergency_locations':
+            emergency_locations,
 
-        'lost_found_people': lost_found_people,
+        'lost_found_people':
+            lost_found_people,
 
     }
 
     return render(
+
         request,
+
         'dashboard.html',
+
         context
+
     )
