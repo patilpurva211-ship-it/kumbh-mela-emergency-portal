@@ -23,41 +23,6 @@ def home(request):
 
 
 # =========================================================
-# SOS Emergency
-# =========================================================
-
-def sos(request):
-
-    if request.method == 'POST':
-
-        name = request.POST.get('name')
-        phone = request.POST.get('phone')
-        latitude = request.POST.get('latitude')
-        longitude = request.POST.get('longitude')
-
-        EmergencyRequest.objects.create(
-            name=name,
-            phone=phone,
-            request_type='SOS',
-            latitude=latitude,
-            longitude=longitude
-        )
-
-        messages.success(
-            request,
-            '🚨 SOS Request Sent Successfully! '
-            'Emergency assistance has been notified.'
-        )
-
-        return redirect('home')
-
-    return render(
-        request,
-        'sos.html'
-    )
-
-
-# =========================================================
 # Ambulance Request
 # =========================================================
 
@@ -161,11 +126,6 @@ def dashboard(request):
     # Total Emergency Requests
     total_requests = EmergencyRequest.objects.count()
 
-    # Total SOS Requests
-    sos_requests = EmergencyRequest.objects.filter(
-        request_type='SOS'
-    ).count()
-
     # Total Ambulance Requests
     ambulance_requests = EmergencyRequest.objects.filter(
         request_type='Ambulance'
@@ -218,9 +178,8 @@ def dashboard(request):
 
     # Dashboard Context
     context = {
-        'total_requests': total_requests,
 
-        'sos_requests': sos_requests,
+        'total_requests': total_requests,
 
         'ambulance_requests': ambulance_requests,
 
@@ -241,6 +200,7 @@ def dashboard(request):
         'emergency_locations': emergency_locations,
 
         'lost_found_people': lost_found_people,
+
     }
 
     return render(

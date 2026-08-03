@@ -6,1972 +6,1506 @@
 
 <head>
 
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
 
-<meta name="viewport"
-   content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-<title>Kumbh Mela Emergency Portal</title>
-
-<style>
-
-/* ========================================================= */
-/* ===================== GLOBAL ============================ */
-/* ========================================================= */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: "Segoe UI", Arial, sans-serif;
-}
-
-html,
-body {
-    width: 100%;
-    min-height: 100%;
-    margin: 0 !important;
-    padding: 0 !important;
-    overflow-x: hidden;
-}
-
-
-/* ========================================================= */
-/* ======================= BODY ============================ */
-/* ========================================================= */
-
-body {
-
-    min-height: 100vh;
-
-    background:
-
-        linear-gradient(
-            rgba(224, 242, 241, 0.88),
-            rgba(236, 253, 245, 0.90)
-        ),
-
-        url("https://ictm2026smbt.in/images/venue-images/panchvti_1280x720.webp");
-
-    background-size: cover;
-
-    background-position: center;
-
-    background-attachment: fixed;
-
-    background-repeat: no-repeat;
-
-    color: #0f172a;
-
-}
-
-
-/* ========================================================= */
-/* ======================= HEADER ========================== */
-/* ========================================================= */
-
-header {
-
-    width: 100%;
-
-    min-height: 105px;
-
-    padding: 14px 32px;
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 20px;
-
-    position: relative;
-
-    z-index: 10;
-
-    background:
-
-        linear-gradient(
-            120deg,
-            #020617 0%,
-            #0f172a 35%,
-            #134e4a 70%,
-            #0f766e 100%
-        );
-
-    color: white;
-
-    border-bottom:
-        2px solid
-        rgba(94, 234, 212, 0.45);
-
-    box-shadow:
-        0 10px 30px
-        rgba(15, 23, 42, 0.35);
-
-    overflow: hidden;
-
-}
-
-
-/* ================= HEADER DECORATION ================= */
-
-header::before {
-
-    content: "";
-
-    position: absolute;
-
-    width: 280px;
-
-    height: 280px;
-
-    top: -180px;
-
-    right: 180px;
-
-    border-radius: 50%;
-
-    background:
-        rgba(45, 212, 191, 0.12);
-
-    filter: blur(5px);
-
-}
-
-header::after {
-
-    content: "";
-
-    position: absolute;
-
-    width: 180px;
-
-    height: 180px;
-
-    bottom: -130px;
-
-    left: 35%;
-
-    border-radius: 50%;
-
-    background:
-        rgba(20, 184, 166, 0.10);
-
-    filter: blur(8px);
-
-}
-
-
-/* ========================================================= */
-/* ======================== LOGO =========================== */
-/* ========================================================= */
-
-.logo {
-
-    width: 62px;
-
-    height: 62px;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    flex-shrink: 0;
-
-    font-size: 31px;
-
-    position: relative;
-
-    z-index: 2;
-
-    background:
-
-        linear-gradient(
-            135deg,
-            #ef4444,
-            #dc2626,
-            #991b1b
-        );
-
-    border:
-        3px solid
-        rgba(255, 255, 255, 0.18);
-
-    border-radius: 18px;
-
-    box-shadow:
-        0 7px 22px
-        rgba(239, 68, 68, 0.45);
-
-    transition:
-        all 0.3s ease;
-
-}
-
-.logo:hover {
-
-    transform:
-        rotate(-5deg)
-        scale(1.06);
-
-    box-shadow:
-        0 10px 28px
-        rgba(239, 68, 68, 0.60);
-
-}
-
-
-/* ========================================================= */
-/* ================= HEADER CENTER ========================= */
-/* ========================================================= */
-
-.header-content {
-
-    flex: 1;
-
-    position: relative;
-
-    z-index: 2;
-
-    display: flex;
-
-    flex-direction: column;
-
-    justify-content: center;
-
-}
-
-header h1 {
-
-    margin: 0;
-
-    color: white;
-
-    font-size: 30px;
-
-    font-weight: 800;
-
-    line-height: 1.2;
-
-    letter-spacing: 0.5px;
-
-    text-shadow:
-        0 3px 12px
-        rgba(0, 0, 0, 0.35);
-
-}
-
-header p {
-
-    margin-top: 6px;
-
-    color: #99f6e4;
-
-    font-size: 13px;
-
-    font-weight: 500;
-
-    letter-spacing: 0.4px;
-
-}
-
-
-/* ========================================================= */
-/* ================= STATUS BADGE ========================== */
-/* ========================================================= */
-
-.emergency-badge {
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 9px;
-
-    padding: 10px 16px;
-
-    position: relative;
-
-    z-index: 2;
-
-    border-radius: 25px;
-
-    background:
-
-        linear-gradient(
-            135deg,
-            rgba(255, 255, 255, 0.14),
-            rgba(255, 255, 255, 0.06)
-        );
-
-    border:
-        1px solid
-        rgba(167, 243, 208, 0.30);
-
-    color: #ecfdf5;
-
-    font-size: 12px;
-
-    font-weight: 700;
-
-    white-space: nowrap;
-
-    backdrop-filter: blur(12px);
-
-    box-shadow:
-        0 5px 18px
-        rgba(0, 0, 0, 0.18);
-
-}
-
-.status-dot {
-
-    width: 9px;
-
-    height: 9px;
-
-    background: #22c55e;
-
-    border-radius: 50%;
-
-    box-shadow:
-        0 0 10px
-        #22c55e;
-
-    animation:
-        pulse 1.5s infinite;
-
-}
-
-@keyframes pulse {
-
-    0% {
-        transform: scale(1);
-        opacity: 1;
-    }
-
-    50% {
-        transform: scale(1.4);
-        opacity: 0.6;
-    }
-
-    100% {
-        transform: scale(1);
-        opacity: 1;
-    }
-
-}
-
-
-/* ========================================================= */
-/* ================= SUCCESS MESSAGE ======================= */
-/* ========================================================= */
-
-.success-message {
-
-    max-width: 600px;
-
-    margin: 12px auto;
-
-    padding: 10px 16px;
-
-    background:
-        rgba(220, 252, 231, 0.95);
-
-    color: #166534;
-
-    border:
-        1px solid
-        #86efac;
-
-    border-radius: 10px;
-
-    text-align: center;
-
-    font-size: 13px;
-
-    font-weight: 700;
-
-    position: relative;
-
-    z-index: 20;
-
-    transition:
-        opacity 1s ease;
-
-}
-
-
-/* ========================================================= */
-/* ================= MAIN PORTAL LAYOUT =================== */
-/* ========================================================= */
-
-.portal-layout {
-
-    width: 100% !important;
-
-    max-width: none !important;
-
-    margin: 0 !important;
-
-    padding: 0 !important;
-
-    display: grid !important;
-
-    grid-template-columns:
-        275px
-        minmax(0, 1fr) !important;
-
-    gap: 0 !important;
-
-    align-items: stretch !important;
-
-}
-
-
-/* ========================================================= */
-/* ======================= SIDEBAR ========================= */
-/* ========================================================= */
-
-.sidebar {
-
-    width: 275px !important;
-
-    min-height: 100%;
-
-    margin: 0 !important;
-
-    padding: 24px 18px;
-
-    display: flex;
-
-    flex-direction: column;
-
-    align-items: stretch;
-
-    background:
-
-        linear-gradient(
-            180deg,
-            rgba(15, 23, 42, 0.98),
-            rgba(15, 118, 110, 0.96),
-            rgba(13, 148, 136, 0.94)
-        );
-
-    box-shadow:
-        8px 0 30px
-        rgba(15, 23, 42, 0.25);
-
-    box-sizing: border-box;
-
-}
-
-
-/* ========================================================= */
-/* ================= SIDEBAR TITLE ========================= */
-/* ========================================================= */
-
-.sidebar-title {
-
-    width: 100%;
-
-    color: #ffffff;
-
-    font-size: 20px;
-
-    font-weight: 800;
-
-    text-align: center;
-
-    padding-bottom: 18px;
-
-    margin-bottom: 18px;
-
-    letter-spacing: 0.3px;
-
-    border-bottom:
-        1px solid
-        rgba(255, 255, 255, 0.20);
-
-}
-
-
-/* ========================================================= */
-/* ================= SIDEBAR MENU ITEMS ==================== */
-/* ========================================================= */
-
-.sidebar-item {
-
-    width: 100% !important;
-
-    min-width: 0;
-
-    height: 58px !important;
-
-    min-height: 58px !important;
-
-    margin:
-        0 0 14px 0 !important;
-
-    padding:
-        9px 16px !important;
-
-    display: flex !important;
-
-    align-items: center !important;
-
-    gap: 14px;
-
-    border:
-        1px solid
-        rgba(255, 255, 255, 0.10) !important;
-
-    border-radius: 15px !important;
-
-    background:
-        rgba(255, 255, 255, 0.09) !important;
-
-    color: #ffffff !important;
-
-    text-decoration: none;
-
-    font-family: inherit;
-
-    font-size: 15px;
-
-    font-weight: 700;
-
-    cursor: pointer;
-
-    box-sizing: border-box;
-
-    flex-shrink: 0;
-
-    backdrop-filter:
-        blur(10px);
-
-    box-shadow:
-        0 5px 15px
-        rgba(0, 0, 0, 0.12);
-
-    transition:
-        all 0.3s ease;
-
-}
-
-.sidebar-item:hover {
-
-    transform:
-        translateX(6px);
-
-    background:
-        rgba(255, 255, 255, 0.18) !important;
-
-    border-color:
-        rgba(255, 255, 255, 0.28) !important;
-
-    box-shadow:
-        0 10px 24px
-        rgba(0, 0, 0, 0.22);
-
-}
-
-
-/* ========================================================= */
-/* ================= SIDEBAR ICON ========================== */
-/* ========================================================= */
-
-.menu-icon {
-
-    width: 39px;
-
-    height: 39px;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    flex-shrink: 0;
-
-    font-size: 21px;
-
-    background:
-        rgba(255, 255, 255, 0.12);
-
-    border:
-        1px solid
-        rgba(255, 255, 255, 0.12);
-
-    border-radius: 11px;
-
-    transition:
-        0.3s ease;
-
-}
-
-.sidebar-item:hover .menu-icon {
-
-    background:
-        rgba(255, 255, 255, 0.22);
-
-    transform:
-        scale(1.06);
-
-}
-
-.sidebar button.sidebar-item {
-
-    text-align: left !important;
-
-    font-family: inherit !important;
-
-    outline: none;
-
-}
-
-
-/* ========================================================= */
-/* ================= MAIN CONTENT ========================== */
-/* ========================================================= */
-
-.content-area {
-
-    width: 100%;
-
-    min-width: 0;
-
-    margin: 0;
-
-    padding: 0;
-
-    box-sizing: border-box;
-
-}
-
-
-/* ========================================================= */
-/* ================= WELCOME PANEL ========================= */
-/* ========================================================= */
-
-.welcome-panel {
-
-    width: 100%;
-
-    margin: 0;
-
-    padding:
-        25px
-        35px
-        28px;
-
-    background:
-
-        linear-gradient(
-            135deg,
-            rgba(255, 255, 255, 0.94),
-            rgba(236, 253, 245, 0.94)
-        );
-
-    border-bottom:
-        1px solid
-        rgba(15, 118, 110, 0.12);
-
-    box-shadow:
-        0 8px 25px
-        rgba(15, 23, 42, 0.10);
-
-    box-sizing: border-box;
-
-}
-
-.welcome-panel h2 {
-
-    color: #0f172a;
-
-    font-size: 32px;
-
-    margin:
-        0 0 10px 0;
-
-}
-
-.welcome-panel h2 span {
-
-    color: #0f766e;
-
-}
-
-.welcome-panel p {
-
-    color: #475569;
-
-    font-size: 15px;
-
-    line-height: 1.6;
-
-}
-
-
-/* ========================================================= */
-/* ======================= HERO ============================ */
-/* ========================================================= */
-
-.hero-section {
-
-    width: 100%;
-
-    min-height: 520px;
-
-    margin: 0;
-
-    padding: 0;
-
-    overflow: hidden;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    text-align: center;
-
-    background-image:
-
-        linear-gradient(
-            rgba(2, 6, 23, 0.28),
-            rgba(2, 6, 23, 0.70)
-        ),
-
-        url("https://ictm2026smbt.in/images/venue-images/panchvti_1280x720.webp");
-
-    background-size: cover;
-
-    background-position: center;
-
-    box-shadow:
-        inset 0 0 80px
-        rgba(2, 6, 23, 0.20);
-
-}
-
-.hero-overlay {
-
-    padding: 40px;
-
-    max-width: 650px;
-
-}
-
-.hero-icon {
-
-    font-size: 60px;
-
-    margin-bottom: 15px;
-
-}
-
-.hero-overlay h1 {
-
-    color: white;
-
-    font-size: 44px;
-
-    margin-bottom: 15px;
-
-    text-shadow:
-        0 4px 15px
-        rgba(0, 0, 0, 0.50);
-
-}
-
-.hero-overlay p {
-
-    color: #f1f5f9;
-
-    font-size: 16px;
-
-    line-height: 1.7;
-
-}
-
-
-/* ========================================================= */
-/* ======================= FOOTER ========================== */
-/* ========================================================= */
-
-footer {
-
-    width: 100%;
-
-    background:
-
-        linear-gradient(
-            135deg,
-            #0f172a,
-            #134e4a
-        );
-
-    color: #cbd5e1;
-
-    text-align: center;
-
-    padding: 14px;
-
-}
-
-footer p {
-
-    font-size: 11px;
-
-}
-
-
-/* ========================================================= */
-/* ================ SHARE LOCATION MODAL ================== */
-/* ========================================================= */
-
-.location-modal {
-
-    display: none;
-
-    position: fixed;
-
-    inset: 0;
-
-    z-index: 9999;
-
-    background:
-        rgba(2, 6, 23, 0.65);
-
-    backdrop-filter:
-        blur(7px);
-
-    align-items: center;
-
-    justify-content: center;
-
-    padding: 20px;
-
-}
-
-.location-modal.show {
-
-    display: flex;
-
-    animation:
-        fadeIn 0.25s ease;
-
-}
-
-@keyframes fadeIn {
-
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
-
-}
-
-
-/* ================= LOCATION CARD ================= */
-
-.location-card {
-
-    width: 100%;
-
-    max-width: 430px;
-
-    padding: 32px 28px;
-
-    text-align: center;
-
-    background:
-
-        linear-gradient(
-            145deg,
-            #ffffff,
-            #ecfdf5
-        );
-
-    border-radius: 24px;
-
-    border:
-        1px solid
-        rgba(20, 184, 166, 0.25);
-
-    box-shadow:
-
-        0 25px 70px
-        rgba(2, 6, 23, 0.35);
-
-    animation:
-        popupScale 0.3s ease;
-
-    position: relative;
-
-}
-
-@keyframes popupScale {
-
-    from {
-
-        opacity: 0;
-
-        transform:
-            scale(0.85)
-            translateY(20px);
-
-    }
-
-    to {
-
-        opacity: 1;
-
-        transform:
-            scale(1)
-            translateY(0);
-
-    }
-
-}
-
-
-/* ================= LOCATION ICON ================= */
-
-.location-modal-icon {
-
-    width: 75px;
-
-    height: 75px;
-
-    margin:
-        0 auto 16px;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    font-size: 38px;
-
-    border-radius: 50%;
-
-    background:
-
-        linear-gradient(
-            135deg,
-            #ccfbf1,
-            #99f6e4
-        );
-
-    box-shadow:
-
-        0 8px 25px
-        rgba(20, 184, 166, 0.25);
-
-}
-
-
-/* ================= LOCATION TITLE ================= */
-
-.location-card h2 {
-
-    color: #0f172a;
-
-    font-size: 25px;
-
-    margin-bottom: 8px;
-
-}
-
-.location-card-subtitle {
-
-    color: #64748b;
-
-    font-size: 14px;
-
-    margin-bottom: 22px;
-
-}
-
-
-/* ================= LOCATION DETAILS ================= */
-
-.location-details {
-
-    padding: 16px;
-
-    margin-bottom: 20px;
-
-    background:
-        rgba(240, 253, 250, 0.9);
-
-    border:
-        1px solid
-        rgba(20, 184, 166, 0.20);
-
-    border-radius: 14px;
-
-}
-
-.location-row {
-
-    display: flex;
-
-    justify-content: space-between;
-
-    align-items: center;
-
-    gap: 15px;
-
-    padding: 8px 0;
-
-    color: #334155;
-
-    font-size: 14px;
-
-}
-
-.location-row:not(:last-child) {
-
-    border-bottom:
-        1px solid
-        rgba(15, 118, 110, 0.10);
-
-}
-
-.location-label {
-
-    font-weight: 700;
-
-}
-
-.location-value {
-
-    color: #0f766e;
-
-    font-weight: 600;
-
-    word-break: break-all;
-
-}
-
-
-/* ================= CLOSE BUTTON ================= */
-
-.close-location-btn {
-
-    width: 100%;
-
-    padding: 13px;
-
-    border: none;
-
-    border-radius: 12px;
-
-    background:
-
-        linear-gradient(
-            135deg,
-            #0f766e,
-            #14b8a6
-        );
-
-    color: white;
-
-    font-size: 15px;
-
-    font-weight: 700;
-
-    cursor: pointer;
-
-    box-shadow:
-
-        0 8px 20px
-        rgba(15, 118, 110, 0.25);
-
-    transition:
-        all 0.3s ease;
-
-}
-
-.close-location-btn:hover {
-
-    transform:
-        translateY(-2px);
-
-    box-shadow:
-
-        0 12px 25px
-        rgba(15, 118, 110, 0.35);
-
-}
-
-
-/* ========================================================= */
-/* ======================= TABLET ========================== */
-/* ========================================================= */
-
-@media (max-width: 900px) {
-
-    .portal-layout {
-
-        grid-template-columns:
-            225px
-            minmax(0, 1fr);
-
-    }
-
-    .sidebar {
-
-        width: 225px !important;
-
-    }
-
-    header h1 {
-
-        font-size: 24px;
-
-    }
-
-    .hero-overlay h1 {
-
-        font-size: 36px;
-
-    }
-
-}
-
-
-/* ========================================================= */
-/* ======================= MOBILE ========================== */
-/* ========================================================= */
-
-@media (max-width: 700px) {
-
-    header {
-
-        padding:
-            18px 15px;
-
-        flex-wrap: wrap;
-
-        justify-content: center;
-
-        text-align: center;
-
-    }
-
-    .logo {
-
-        width: 52px;
-
-        height: 52px;
-
-        font-size: 26px;
-
-    }
-
-    .header-content {
-
-        width: 100%;
-
-        flex: none;
-
-        text-align: center;
-
-        align-items: center;
-
-    }
-
-    header h1 {
-
-        width: 100%;
-
-        font-size: 22px;
-
-        text-align: center;
-
-    }
-
-    header p {
-
-        width: 100%;
-
-        text-align: center;
-
-        margin-top: 5px;
-
-    }
-
-    .emergency-badge {
-
-        margin-top: 5px;
-
-    }
-
-    .portal-layout {
-
-        grid-template-columns:
-            1fr !important;
-
-    }
-
-    .sidebar {
-
-        width: 100% !important;
-
-        min-height: auto;
-
-    }
-
-    .content-area {
-
-        width: 100%;
-
-    }
-
-    .welcome-panel {
-
-        padding: 20px;
-
-    }
-
-    .welcome-panel h2 {
-
-        font-size: 25px;
-
-    }
-
-    .hero-section {
-
-        min-height: 350px;
-
-    }
-
-    .hero-overlay h1 {
-
-        font-size: 30px;
-
-    }
-
-    .hero-overlay p {
-
-        font-size: 14px;
-
-    }
-
-    .location-card {
-
-        padding:
-            28px 20px;
-
-    }
-
-    .location-card h2 {
-
-        font-size: 22px;
-
-    }
-
-    .location-row {
-
-        flex-direction: column;
-
-        align-items: flex-start;
-
-        gap: 3px;
-
-    }
-
-}
-
-</style>
-
-</head>
-
-<body>
-
-<!-- ================= HEADER ================= -->
-
-<header>
-
-```
-<div class="logo">
-    🚨
-</div>
-
-<div class="header-content">
-
-    <h1>
+    <title>
         Kumbh Mela Emergency Portal
-    </h1>
+    </title>
 
-    <p>
-        Smart Emergency Assistance System • Nashik
-    </p>
 
-</div>
+    <style>
 
-<div class="emergency-badge">
+        /* ========================================================= */
+        /* ===================== GLOBAL ============================ */
+        /* ========================================================= */
 
-    <span class="status-dot"></span>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
 
-    Emergency Services Online
 
-</div>
-```
+        html,
+        body {
+            width: 100%;
+            min-height: 100%;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow-x: hidden;
+        }
 
-</header>
 
-<!-- ================= SUCCESS MESSAGE ================= -->
+        /* ========================================================= */
+        /* ======================= BODY ============================ */
+        /* ========================================================= */
 
-{% if messages %}
+        body {
 
-```
-{% for message in messages %}
+            min-height: 100vh;
 
-    <div class="success-message">
+            background:
 
-        {{ message }}
+                linear-gradient(
+                    rgba(224, 242, 241, 0.88),
+                    rgba(236, 253, 245, 0.90)
+                ),
 
-    </div>
+                url("https://ictm2026smbt.in/images/venue-images/panchvti_1280x720.webp");
 
-{% endfor %}
-```
+            background-size: cover;
 
-{% endif %}
+            background-position: center;
 
-<!-- ================= MAIN PORTAL ================= -->
+            background-attachment: fixed;
 
-<div class="portal-layout">
+            background-repeat: no-repeat;
 
-<!-- ================= SIDEBAR ================= -->
-
-<aside class="sidebar">
-
-```
-<div class="sidebar-title">
-    Emergency Services
-</div>
-
-
-<!-- SOS -->
-
-<a
-    href="/sos/"
-    class="sidebar-item"
->
-
-    <span class="menu-icon">
-        🚨
-    </span>
-
-    <span>
-        SOS Emergency
-    </span>
-
-</a>
-
-
-<!-- AMBULANCE -->
-
-<a
-    href="/ambulance/"
-    class="sidebar-item"
->
-
-    <span class="menu-icon">
-        🚑
-    </span>
-
-    <span>
-        Request Ambulance
-    </span>
-
-</a>
-
-
-<!-- HOSPITAL -->
-
-<button
-    type="button"
-    class="sidebar-item sidebar-button"
-    onclick="findHospital()"
->
-
-    <span class="menu-icon">
-        🏥
-    </span>
-
-    <span>
-        Find Hospital
-    </span>
-
-</button>
-
-
-<!-- LOCATION -->
-
-<button
-    type="button"
-    class="sidebar-item sidebar-button"
-    onclick="shareLocation()"
->
-
-    <span class="menu-icon">
-        📍
-    </span>
-
-    <span>
-        Share Location
-    </span>
-
-</button>
-
-
-<!-- LOST & FOUND -->
-
-<a
-    href="{% url 'lost_found' %}"
-    class="sidebar-item"
->
-
-    <span class="menu-icon">
-        👤🔍
-    </span>
-
-    <span>
-        Lost & Found
-    </span>
-
-</a>
-
-
-<!-- MEDICAL CAMP -->
-
-<button
-    type="button"
-    class="sidebar-item sidebar-button"
-    onclick="findMedicalCamp()"
->
-
-    <span class="menu-icon">
-        ⛺
-    </span>
-
-    <span>
-        Medical Camp
-    </span>
-
-</button>
-
-
-<!-- ADMIN DASHBOARD -->
-
-{% if user.is_staff %}
-
-    <a
-        href="/dashboard/"
-        class="sidebar-item"
-    >
-
-        <span class="menu-icon">
-            📊
-        </span>
-
-        <span>
-            Admin Dashboard
-        </span>
-
-    </a>
-
-{% endif %}
-
-
-<!-- DJANGO ADMIN -->
-
-<a
-    href="/admin/"
-    class="sidebar-item"
->
-
-    <span class="menu-icon">
-        🔐
-    </span>
-
-    <span>
-        Django Admin
-    </span>
-
-</a>
-```
-
-</aside>
-
-<!-- ================= MAIN CONTENT ================= -->
-
-<main class="content-area">
-
-```
-<!-- ================= WELCOME ================= -->
-
-<div class="welcome-panel">
-
-    <h2>
-
-        Welcome to
-
-        <span>
-            Emergency Assistance
-        </span>
-
-    </h2>
-
-    <p>
-
-        Quick and reliable emergency support
-        for pilgrims and visitors during
-        Kumbh Mela in Nashik.
-
-    </p>
-
-</div>
-
-
-<!-- ================= HERO ================= -->
-
-<div class="hero-section">
-
-    <div class="hero-overlay">
-
-        <div class="hero-icon">
-            🚨
-        </div>
-
-        <h1>
-            Smart Emergency Assistance
-        </h1>
-
-        <p>
-
-            Your safety is our priority.
-            Get quick access to emergency
-            services whenever you need help.
-
-        </p>
-
-    </div>
-
-</div>
-```
-
-</main>
-
-</div>
-
-<!-- ================= FOOTER ================= -->
-
-<footer>
-
-```
-<p>
-
-    © 2026 Kumbh Mela Emergency Portal |
-
-    Smart Emergency Assistance System |
-
-    Nashik
-
-</p>
-```
-
-</footer>
-
-<!-- ================= LOCATION POPUP ================= -->
-
-<div
-    class="location-modal"
-    id="locationModal"
-    onclick="closeLocationOutside(event)"
->
-
-```
-<div
-    class="location-card"
-    onclick="event.stopPropagation()"
->
-
-    <div class="location-modal-icon">
-        📍
-    </div>
-
-    <h2>
-        Location Detected
-    </h2>
-
-    <p class="location-card-subtitle">
-
-        Your current location has been
-        successfully detected.
-
-    </p>
-
-    <div class="location-details">
-
-        <div class="location-row">
-
-            <span class="location-label">
-                🌐 Latitude
-            </span>
-
-            <span
-                class="location-value"
-                id="modalLatitude"
-            >
-                -
-            </span>
-
-        </div>
-
-        <div class="location-row">
-
-            <span class="location-label">
-                🌐 Longitude
-            </span>
-
-            <span
-                class="location-value"
-                id="modalLongitude"
-            >
-                -
-            </span>
-
-        </div>
-
-    </div>
-
-    <button
-        type="button"
-        class="close-location-btn"
-        onclick="closeLocationModal()"
-    >
-
-        ✓ Close
-
-    </button>
-
-</div>
-```
-
-</div>
-
-<!-- ================= JAVASCRIPT ================= -->
-
-<script>
-
-
-/* ========================================================= */
-/* ================= FIND HOSPITAL ========================= */
-/* ========================================================= */
-
-function findHospital() {
-
-    if (navigator.geolocation) {
-
-        navigator.geolocation.getCurrentPosition(
-
-            function(position) {
-
-                const latitude =
-                    position.coords.latitude;
-
-                const longitude =
-                    position.coords.longitude;
-
-                const mapUrl =
-
-                    "https://www.google.com/maps/search/hospitals/@"
-
-                    + latitude
-
-                    + ","
-
-                    + longitude
-
-                    + ",15z";
-
-                window.open(
-                    mapUrl,
-                    "_blank"
-                );
-
-            },
-
-            function() {
-
-                alert(
-                    "❌ Unable to access your location. Please allow location permission."
-                );
-
-            }
-
-        );
-
-    }
-
-    else {
-
-        alert(
-            "❌ Location service is not supported by your browser."
-        );
-
-    }
-
-}
-
-
-/* ========================================================= */
-/* ================= FIND MEDICAL CAMP ===================== */
-/* ========================================================= */
-
-function findMedicalCamp() {
-
-    if (navigator.geolocation) {
-
-        navigator.geolocation.getCurrentPosition(
-
-            function(position) {
-
-                const latitude =
-                    position.coords.latitude;
-
-                const longitude =
-                    position.coords.longitude;
-
-                const mapUrl =
-
-                    "https://www.google.com/maps/search/medical+camps/@"
-
-                    + latitude
-
-                    + ","
-
-                    + longitude
-
-                    + ",15z";
-
-                window.open(
-                    mapUrl,
-                    "_blank"
-                );
-
-            },
-
-            function() {
-
-                alert(
-                    "❌ Unable to access your location. Please allow location permission."
-                );
-
-            }
-
-        );
-
-    }
-
-    else {
-
-        alert(
-            "❌ Location service is not supported by your browser."
-        );
-
-    }
-
-}
-
-
-/* ========================================================= */
-/* ================= SHARE LOCATION ======================== */
-/* ========================================================= */
-
-function shareLocation() {
-
-    const modal =
-        document.getElementById("locationModal");
-
-    const latitudeElement =
-        document.getElementById("modalLatitude");
-
-    const longitudeElement =
-        document.getElementById("modalLongitude");
-
-
-    if (navigator.geolocation) {
-
-        modal.classList.add("show");
-
-        latitudeElement.innerHTML =
-            "Detecting...";
-
-        longitudeElement.innerHTML =
-            "Detecting...";
-
-
-        navigator.geolocation.getCurrentPosition(
-
-            function(position) {
-
-                const latitude =
-                    position.coords.latitude;
-
-                const longitude =
-                    position.coords.longitude;
-
-                latitudeElement.innerHTML =
-                    latitude.toFixed(6);
-
-                longitudeElement.innerHTML =
-                    longitude.toFixed(6);
-
-            },
-
-
-            function() {
-
-                latitudeElement.innerHTML =
-                    "Not available";
-
-                longitudeElement.innerHTML =
-                    "Not available";
-
-            }
-
-        );
-
-    }
-
-    else {
-
-        modal.classList.add("show");
-
-        latitudeElement.innerHTML =
-            "Not supported";
-
-        longitudeElement.innerHTML =
-            "Not supported";
-
-    }
-
-}
-
-
-/* ========================================================= */
-/* ================= CLOSE LOCATION POPUP ================== */
-/* ========================================================= */
-
-function closeLocationModal() {
-
-    document
-        .getElementById("locationModal")
-        .classList.remove("show");
-
-}
-
-
-/* ========================================================= */
-/* ============== CLOSE WHEN CLICK OUTSIDE ================= */
-/* ========================================================= */
-
-function closeLocationOutside(event) {
-
-    if (
-        event.target ===
-        document.getElementById("locationModal")
-    ) {
-
-        closeLocationModal();
-
-    }
-
-}
-
-
-/* ========================================================= */
-/* ================= ESC KEY CLOSE ========================= */
-/* ========================================================= */
-
-document.addEventListener(
-
-    "keydown",
-
-    function(event) {
-
-        if (
-            event.key === "Escape"
-        ) {
-
-            closeLocationModal();
+            color: #0f172a;
 
         }
 
-    }
 
-);
+        /* ========================================================= */
+        /* ======================= HEADER ========================== */
+        /* ========================================================= */
+
+        header {
+
+            width: 100%;
+
+            min-height: 105px;
+
+            padding: 14px 32px;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 20px;
+
+            position: relative;
+
+            z-index: 10;
+
+            background:
+
+                linear-gradient(
+                    120deg,
+                    #020617 0%,
+                    #0f172a 35%,
+                    #134e4a 70%,
+                    #0f766e 100%
+                );
+
+            color: white;
+
+            border-bottom:
+                2px solid
+                rgba(94, 234, 212, 0.45);
+
+            box-shadow:
+                0 10px 30px
+                rgba(15, 23, 42, 0.35);
+
+            overflow: hidden;
+
+        }
 
 
-/* ========================================================= */
-/* ================= HIDE SUCCESS MESSAGE ================== */
-/* ========================================================= */
+        header::before {
 
-setTimeout(
+            content: "";
 
-    function() {
+            position: absolute;
 
-        const messages =
-            document.querySelectorAll(
-                ".success-message"
-            );
+            width: 280px;
 
-        messages.forEach(
+            height: 280px;
 
-            function(message) {
+            top: -180px;
 
-                message.style.opacity =
-                    "0";
+            right: 180px;
 
-                setTimeout(
+            border-radius: 50%;
 
-                    function() {
+            background:
+                rgba(45, 212, 191, 0.12);
 
-                        message.remove();
+            filter: blur(5px);
+
+        }
+
+
+        header::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 180px;
+
+            height: 180px;
+
+            bottom: -130px;
+
+            left: 35%;
+
+            border-radius: 50%;
+
+            background:
+                rgba(20, 184, 166, 0.10);
+
+            filter: blur(8px);
+
+        }
+
+
+        /* ========================================================= */
+        /* ======================== LOGO =========================== */
+        /* ========================================================= */
+
+        .logo {
+
+            width: 62px;
+
+            height: 62px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            flex-shrink: 0;
+
+            font-size: 31px;
+
+            position: relative;
+
+            z-index: 2;
+
+            background:
+
+                linear-gradient(
+                    135deg,
+                    #ef4444,
+                    #dc2626,
+                    #991b1b
+                );
+
+            border:
+                3px solid
+                rgba(255, 255, 255, 0.18);
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 7px 22px
+                rgba(239, 68, 68, 0.45);
+
+            transition:
+                all 0.3s ease;
+
+        }
+
+
+        .logo:hover {
+
+            transform:
+                rotate(-5deg)
+                scale(1.06);
+
+            box-shadow:
+                0 10px 28px
+                rgba(239, 68, 68, 0.60);
+
+        }
+
+
+        /* ========================================================= */
+        /* ================= HEADER CENTER ========================= */
+        /* ========================================================= */
+
+        .header-content {
+
+            flex: 1;
+
+            position: relative;
+
+            z-index: 2;
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+        }
+
+
+        header h1 {
+
+            margin: 0;
+
+            color: white;
+
+            font-size: 30px;
+
+            font-weight: 800;
+
+            line-height: 1.2;
+
+            letter-spacing: 0.5px;
+
+            text-shadow:
+                0 3px 12px
+                rgba(0, 0, 0, 0.35);
+
+        }
+
+
+        header p {
+
+            margin-top: 6px;
+
+            color: #99f6e4;
+
+            font-size: 13px;
+
+            font-weight: 500;
+
+            letter-spacing: 0.4px;
+
+        }
+
+
+        /* ========================================================= */
+        /* ================= STATUS BADGE ========================== */
+        /* ========================================================= */
+
+        .emergency-badge {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            padding: 10px 16px;
+
+            position: relative;
+
+            z-index: 2;
+
+            border-radius: 25px;
+
+            background:
+
+                linear-gradient(
+                    135deg,
+                    rgba(255, 255, 255, 0.14),
+                    rgba(255, 255, 255, 0.06)
+                );
+
+            border:
+                1px solid
+                rgba(167, 243, 208, 0.30);
+
+            color: #ecfdf5;
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            white-space: nowrap;
+
+            backdrop-filter: blur(12px);
+
+            box-shadow:
+                0 5px 18px
+                rgba(0, 0, 0, 0.18);
+
+        }
+
+
+        .status-dot {
+
+            width: 9px;
+
+            height: 9px;
+
+            background: #22c55e;
+
+            border-radius: 50%;
+
+            box-shadow:
+                0 0 10px
+                #22c55e;
+
+            animation:
+                pulse 1.5s infinite;
+
+        }
+
+
+        @keyframes pulse {
+
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.4);
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+        }
+
+
+        /* ========================================================= */
+        /* ================= SUCCESS MESSAGE ======================= */
+        /* ========================================================= */
+
+        .success-message {
+
+            max-width: 600px;
+
+            margin: 12px auto;
+
+            padding: 10px 16px;
+
+            background:
+                rgba(220, 252, 231, 0.95);
+
+            color: #166534;
+
+            border:
+                1px solid
+                #86efac;
+
+            border-radius: 10px;
+
+            text-align: center;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            position: relative;
+
+            z-index: 20;
+
+            transition:
+                opacity 1s ease;
+
+        }
+
+
+        /* ========================================================= */
+        /* ================= MAIN PORTAL LAYOUT =================== */
+        /* ========================================================= */
+
+        .portal-layout {
+
+            width: 100% !important;
+
+            max-width: none !important;
+
+            margin: 0 !important;
+
+            padding: 0 !important;
+
+            display: grid !important;
+
+            grid-template-columns:
+                275px
+                minmax(0, 1fr) !important;
+
+            gap: 0 !important;
+
+            align-items: stretch !important;
+
+        }
+
+
+        /* ========================================================= */
+        /* ======================= SIDEBAR ========================= */
+        /* ========================================================= */
+
+        .sidebar {
+
+            width: 275px !important;
+
+            min-height: 100%;
+
+            margin: 0 !important;
+
+            padding: 24px 18px;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: stretch;
+
+            background:
+
+                linear-gradient(
+                    180deg,
+                    rgba(15, 23, 42, 0.98),
+                    rgba(15, 118, 110, 0.96),
+                    rgba(13, 148, 136, 0.94)
+                );
+
+            box-shadow:
+                8px 0 30px
+                rgba(15, 23, 42, 0.25);
+
+            box-sizing: border-box;
+
+        }
+
+
+        /* ========================================================= */
+        /* ================= SIDEBAR TITLE ========================= */
+        /* ========================================================= */
+
+        .sidebar-title {
+
+            width: 100%;
+
+            color: #ffffff;
+
+            font-size: 20px;
+
+            font-weight: 800;
+
+            text-align: center;
+
+            padding-bottom: 18px;
+
+            margin-bottom: 18px;
+
+            letter-spacing: 0.3px;
+
+            border-bottom:
+                1px solid
+                rgba(255, 255, 255, 0.20);
+
+        }
+
+
+        /* ========================================================= */
+        /* ================= SIDEBAR MENU ITEMS ==================== */
+        /* ========================================================= */
+
+        .sidebar-item {
+
+            width: 100% !important;
+
+            min-width: 0;
+
+            height: 58px !important;
+
+            min-height: 58px !important;
+
+            margin:
+                0 0 14px 0 !important;
+
+            padding:
+                9px 16px !important;
+
+            display: flex !important;
+
+            align-items: center !important;
+
+            gap: 14px;
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.10) !important;
+
+            border-radius: 15px !important;
+
+            background:
+                rgba(255, 255, 255, 0.09) !important;
+
+            color: #ffffff !important;
+
+            text-decoration: none;
+
+            font-family: inherit;
+
+            font-size: 15px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            box-sizing: border-box;
+
+            flex-shrink: 0;
+
+            backdrop-filter:
+                blur(10px);
+
+            box-shadow:
+                0 5px 15px
+                rgba(0, 0, 0, 0.12);
+
+            transition:
+                all 0.3s ease;
+
+        }
+
+
+        .sidebar-item:hover {
+
+            transform:
+                translateX(6px);
+
+            background:
+                rgba(255, 255, 255, 0.18) !important;
+
+            border-color:
+                rgba(255, 255, 255, 0.28) !important;
+
+            box-shadow:
+                0 10px 24px
+                rgba(0, 0, 0, 0.22);
+
+        }
+
+
+        /* ========================================================= */
+        /* ================= SIDEBAR ICON ========================== */
+        /* ========================================================= */
+
+        .menu-icon {
+
+            width: 39px;
+
+            height: 39px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            flex-shrink: 0;
+
+            font-size: 21px;
+
+            background:
+                rgba(255, 255, 255, 0.12);
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.12);
+
+            border-radius: 11px;
+
+            transition:
+                0.3s ease;
+
+        }
+
+
+        .sidebar-item:hover .menu-icon {
+
+            background:
+                rgba(255, 255, 255, 0.22);
+
+            transform:
+                scale(1.06);
+
+        }
+
+
+        .sidebar button.sidebar-item {
+
+            text-align: left !important;
+
+            font-family: inherit !important;
+
+            outline: none;
+
+        }
+
+
+        /* ========================================================= */
+        /* ================= MAIN CONTENT ========================== */
+        /* ========================================================= */
+
+        .content-area {
+
+            width: 100%;
+
+            min-width: 0;
+
+            margin: 0;
+
+            padding: 0;
+
+            box-sizing: border-box;
+
+        }
+
+
+        /* ========================================================= */
+        /* ================= WELCOME PANEL ========================= */
+        /* ========================================================= */
+
+        .welcome-panel {
+
+            width: 100%;
+
+            margin: 0;
+
+            padding:
+                25px
+                35px
+                28px;
+
+            background:
+
+                linear-gradient(
+                    135deg,
+                    rgba(255, 255, 255, 0.94),
+                    rgba(236, 253, 245, 0.94)
+                );
+
+            border-bottom:
+                1px solid
+                rgba(15, 118, 110, 0.12);
+
+            box-shadow:
+                0 8px 25px
+                rgba(15, 23, 42, 0.10);
+
+            box-sizing: border-box;
+
+        }
+
+
+        .welcome-panel h2 {
+
+            color: #0f172a;
+
+            font-size: 32px;
+
+            margin:
+                0 0 10px 0;
+
+        }
+
+
+        .welcome-panel h2 span {
+
+            color: #0f766e;
+
+        }
+
+
+        .welcome-panel p {
+
+            color: #475569;
+
+            font-size: 15px;
+
+            line-height: 1.6;
+
+        }
+
+
+        /* ========================================================= */
+        /* ======================= HERO ============================ */
+        /* ========================================================= */
+
+        .hero-section {
+
+            width: 100%;
+
+            min-height: 520px;
+
+            margin: 0;
+
+            padding: 0;
+
+            overflow: hidden;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-align: center;
+
+            background-image:
+
+                linear-gradient(
+                    rgba(2, 6, 23, 0.28),
+                    rgba(2, 6, 23, 0.70)
+                ),
+
+                url("https://ictm2026smbt.in/images/venue-images/panchvti_1280x720.webp");
+
+            background-size: cover;
+
+            background-position: center;
+
+            box-shadow:
+                inset 0 0 80px
+                rgba(2, 6, 23, 0.20);
+
+        }
+
+
+        .hero-overlay {
+
+            padding: 40px;
+
+            max-width: 650px;
+
+        }
+
+
+        .hero-icon {
+
+            font-size: 60px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .hero-overlay h1 {
+
+            color: white;
+
+            font-size: 44px;
+
+            margin-bottom: 15px;
+
+            text-shadow:
+                0 4px 15px
+                rgba(0, 0, 0, 0.50);
+
+        }
+
+
+        .hero-overlay p {
+
+            color: #f1f5f9;
+
+            font-size: 16px;
+
+            line-height: 1.7;
+
+        }
+
+
+        /* ========================================================= */
+        /* ======================= FOOTER ========================== */
+        /* ========================================================= */
+
+        footer {
+
+            width: 100%;
+
+            background:
+
+                linear-gradient(
+                    135deg,
+                    #0f172a,
+                    #134e4a
+                );
+
+            color: #cbd5e1;
+
+            text-align: center;
+
+            padding: 14px;
+
+        }
+
+
+        footer p {
+
+            font-size: 11px;
+
+        }
+
+
+        /* ========================================================= */
+        /* ======================= TABLET ========================== */
+        /* ========================================================= */
+
+        @media (max-width: 900px) {
+
+            .portal-layout {
+
+                grid-template-columns:
+                    225px
+                    minmax(0, 1fr);
+
+            }
+
+
+            .sidebar {
+
+                width: 225px !important;
+
+            }
+
+
+            header h1 {
+
+                font-size: 24px;
+
+            }
+
+
+            .hero-overlay h1 {
+
+                font-size: 36px;
+
+            }
+
+        }
+
+
+        /* ========================================================= */
+        /* ======================= MOBILE ========================== */
+        /* ========================================================= */
+
+        @media (max-width: 700px) {
+
+            header {
+
+                padding:
+                    18px 15px;
+
+                flex-wrap: wrap;
+
+                justify-content: center;
+
+                text-align: center;
+
+            }
+
+
+            .logo {
+
+                width: 52px;
+
+                height: 52px;
+
+                font-size: 26px;
+
+            }
+
+
+            .header-content {
+
+                width: 100%;
+
+                flex: none;
+
+                text-align: center;
+
+                align-items: center;
+
+            }
+
+
+            header h1 {
+
+                width: 100%;
+
+                font-size: 22px;
+
+                text-align: center;
+
+            }
+
+
+            header p {
+
+                width: 100%;
+
+                text-align: center;
+
+                margin-top: 5px;
+
+            }
+
+
+            .emergency-badge {
+
+                margin-top: 5px;
+
+            }
+
+
+            .portal-layout {
+
+                grid-template-columns:
+                    1fr !important;
+
+            }
+
+
+            .sidebar {
+
+                width: 100% !important;
+
+                min-height: auto;
+
+            }
+
+
+            .content-area {
+
+                width: 100%;
+
+            }
+
+
+            .welcome-panel {
+
+                padding: 20px;
+
+            }
+
+
+            .welcome-panel h2 {
+
+                font-size: 25px;
+
+            }
+
+
+            .hero-section {
+
+                min-height: 350px;
+
+            }
+
+
+            .hero-overlay h1 {
+
+                font-size: 30px;
+
+            }
+
+
+            .hero-overlay p {
+
+                font-size: 14px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ========================================================= -->
+    <!-- ======================= HEADER ========================== -->
+    <!-- ========================================================= -->
+
+    <header>
+
+        <div class="logo">
+            🚨
+        </div>
+
+
+        <div class="header-content">
+
+            <h1>
+                Kumbh Mela Emergency Portal
+            </h1>
+
+            <p>
+                Smart Emergency Assistance System • Nashik
+            </p>
+
+        </div>
+
+
+        <div class="emergency-badge">
+
+            <span class="status-dot"></span>
+
+            Emergency Services Online
+
+        </div>
+
+    </header>
+
+
+    <!-- ========================================================= -->
+    <!-- ================= SUCCESS MESSAGE ======================= -->
+    <!-- ========================================================= -->
+
+    {% if messages %}
+
+        {% for message in messages %}
+
+            <div class="success-message">
+
+                {{ message }}
+
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+
+    <!-- ========================================================= -->
+    <!-- ================= MAIN PORTAL =========================== -->
+    <!-- ========================================================= -->
+
+    <div class="portal-layout">
+
+
+        <!-- ===================================================== -->
+        <!-- ===================== SIDEBAR ======================== -->
+        <!-- ===================================================== -->
+
+        <aside class="sidebar">
+
+
+            <div class="sidebar-title">
+
+                Emergency Services
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- ================= AMBULANCE ===================== -->
+            <!-- ================================================= -->
+
+            <a
+                href="{% url 'ambulance' %}"
+                class="sidebar-item"
+            >
+
+                <span class="menu-icon">
+                    🚑
+                </span>
+
+                <span>
+                    Request Ambulance
+                </span>
+
+            </a>
+
+
+            <!-- ================================================= -->
+            <!-- ================== HOSPITAL ===================== -->
+            <!-- ================================================= -->
+
+            <button
+                type="button"
+                class="sidebar-item"
+                onclick="findHospital()"
+            >
+
+                <span class="menu-icon">
+                    🏥
+                </span>
+
+                <span>
+                    Find Hospital
+                </span>
+
+            </button>
+
+
+            <!-- ================================================= -->
+            <!-- ================= LOST & FOUND ================== -->
+            <!-- ================================================= -->
+
+            <a
+                href="{% url 'lost_found' %}"
+                class="sidebar-item"
+            >
+
+                <span class="menu-icon">
+                    👤🔍
+                </span>
+
+                <span>
+                    Lost & Found
+                </span>
+
+            </a>
+
+
+            <!-- ================================================= -->
+            <!-- ================= MEDICAL CAMP ================== -->
+            <!-- ================================================= -->
+
+            <button
+                type="button"
+                class="sidebar-item"
+                onclick="findMedicalCamp()"
+            >
+
+                <span class="menu-icon">
+                    ⛺
+                </span>
+
+                <span>
+                    Medical Camp
+                </span>
+
+            </button>
+
+
+            <!-- ================================================= -->
+            <!-- ================= ADMIN DASHBOARD =============== -->
+            <!-- ================================================= -->
+
+            {% if user.is_staff %}
+
+                <a
+                    href="{% url 'dashboard' %}"
+                    class="sidebar-item"
+                >
+
+                    <span class="menu-icon">
+                        📊
+                    </span>
+
+                    <span>
+                        Admin Dashboard
+                    </span>
+
+                </a>
+
+            {% endif %}
+
+
+            <!-- ================================================= -->
+            <!-- ================= DJANGO ADMIN ================== -->
+            <!-- ================================================= -->
+
+            <a
+                href="/admin/"
+                class="sidebar-item"
+            >
+
+                <span class="menu-icon">
+                    🔐
+                </span>
+
+                <span>
+                    Django Admin
+                </span>
+
+            </a>
+
+
+        </aside>
+
+
+        <!-- ===================================================== -->
+        <!-- =================== MAIN CONTENT ==================== -->
+        <!-- ===================================================== -->
+
+        <main class="content-area">
+
+
+            <!-- ================================================= -->
+            <!-- ================= WELCOME PANEL ================= -->
+            <!-- ================================================= -->
+
+            <div class="welcome-panel">
+
+                <h2>
+
+                    Welcome to
+
+                    <span>
+                        Emergency Assistance
+                    </span>
+
+                </h2>
+
+
+                <p>
+
+                    Quick and reliable emergency support
+                    for pilgrims and visitors during
+                    Kumbh Mela in Nashik.
+
+                </p>
+
+            </div>
+
+
+            <!-- ================================================= -->
+            <!-- ===================== HERO ======================= -->
+            <!-- ================================================= -->
+
+            <div class="hero-section">
+
+                <div class="hero-overlay">
+
+
+                    <div class="hero-icon">
+                        🚨
+                    </div>
+
+
+                    <h1>
+                        Smart Emergency Assistance
+                    </h1>
+
+
+                    <p>
+
+                        Your safety is our priority.
+                        Get quick access to emergency
+                        services whenever you need help.
+
+                    </p>
+
+
+                </div>
+
+            </div>
+
+
+        </main>
+
+
+    </div>
+
+
+    <!-- ========================================================= -->
+    <!-- ======================= FOOTER ========================== -->
+    <!-- ========================================================= -->
+
+    <footer>
+
+        <p>
+
+            © 2026 Kumbh Mela Emergency Portal |
+
+            Smart Emergency Assistance System |
+
+            Nashik
+
+        </p>
+
+    </footer>
+
+
+    <!-- ========================================================= -->
+    <!-- ====================== JAVASCRIPT ======================= -->
+    <!-- ========================================================= -->
+
+    <script>
+
+
+        /* ===================================================== */
+        /* ================= FIND HOSPITAL ===================== */
+        /* ===================================================== */
+
+        function findHospital() {
+
+            if (navigator.geolocation) {
+
+                navigator.geolocation.getCurrentPosition(
+
+                    function(position) {
+
+                        const latitude =
+                            position.coords.latitude;
+
+                        const longitude =
+                            position.coords.longitude;
+
+
+                        const mapUrl =
+
+                            "https://www.google.com/maps/search/hospitals/@"
+
+                            + latitude
+
+                            + ","
+
+                            + longitude
+
+                            + ",15z";
+
+
+                        window.open(
+                            mapUrl,
+                            "_blank"
+                        );
 
                     },
 
-                    1000
+
+                    function() {
+
+                        alert(
+                            "❌ Unable to access your location. Please allow location permission."
+                        );
+
+                    }
 
                 );
 
             }
 
+            else {
+
+                alert(
+                    "❌ Location service is not supported by your browser."
+                );
+
+            }
+
+        }
+
+
+        /* ===================================================== */
+        /* ================ FIND MEDICAL CAMP ================== */
+        /* ===================================================== */
+
+        function findMedicalCamp() {
+
+            if (navigator.geolocation) {
+
+                navigator.geolocation.getCurrentPosition(
+
+                    function(position) {
+
+                        const latitude =
+                            position.coords.latitude;
+
+                        const longitude =
+                            position.coords.longitude;
+
+
+                        const mapUrl =
+
+                            "https://www.google.com/maps/search/medical+camps/@"
+
+                            + latitude
+
+                            + ","
+
+                            + longitude
+
+                            + ",15z";
+
+
+                        window.open(
+                            mapUrl,
+                            "_blank"
+                        );
+
+                    },
+
+
+                    function() {
+
+                        alert(
+                            "❌ Unable to access your location. Please allow location permission."
+                        );
+
+                    }
+
+                );
+
+            }
+
+            else {
+
+                alert(
+                    "❌ Location service is not supported by your browser."
+                );
+
+            }
+
+        }
+
+
+        /* ===================================================== */
+        /* ================ HIDE SUCCESS MESSAGE =============== */
+        /* ===================================================== */
+
+        setTimeout(
+
+            function() {
+
+                const messages =
+
+                    document.querySelectorAll(
+                        ".success-message"
+                    );
+
+
+                messages.forEach(
+
+                    function(message) {
+
+                        message.style.opacity =
+                            "0";
+
+
+                        setTimeout(
+
+                            function() {
+
+                                message.remove();
+
+                            },
+
+                            1000
+
+                        );
+
+                    }
+
+                );
+
+            },
+
+            5000
+
         );
 
-    },
+    </script>
 
-    5000
-
-);
-
-</script>
 
 </body>
 
