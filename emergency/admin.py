@@ -1,4 +1,4 @@
-
+```python
 from django.contrib import admin
 
 from .models import (
@@ -136,4 +136,4 @@ class MedicalCampAdmin(admin.ModelAdmin):
         'address',
         'phone',
     )
-
+```
