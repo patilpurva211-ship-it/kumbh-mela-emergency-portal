@@ -1,4 +1,3 @@
-```python
 from django.contrib import admin
 
 from .models import (
@@ -9,14 +8,9 @@ from .models import (
 )
 
 
-# =========================================================
-# EMERGENCY REQUEST ADMIN
-# =========================================================
-
 @admin.register(EmergencyRequest)
 class EmergencyRequestAdmin(admin.ModelAdmin):
 
-    # Dashboard मध्ये दिसणारे columns
     list_display = (
         'id',
         'name',
@@ -28,7 +22,6 @@ class EmergencyRequestAdmin(admin.ModelAdmin):
         'created_at',
     )
 
-    # Filter options
     list_filter = (
         'priority',
         'status',
@@ -36,29 +29,22 @@ class EmergencyRequestAdmin(admin.ModelAdmin):
         'created_at',
     )
 
-    # Search
     search_fields = (
         'name',
         'phone',
         'description',
     )
 
-    # Admin मध्ये priority आणि status direct change करता येईल
     list_editable = (
         'priority',
         'status',
         'assigned_ambulance',
     )
 
-    # Newest requests first
     ordering = (
         '-created_at',
     )
 
-
-# =========================================================
-# AMBULANCE ADMIN
-# =========================================================
 
 @admin.register(Ambulance)
 class AmbulanceAdmin(admin.ModelAdmin):
@@ -84,10 +70,6 @@ class AmbulanceAdmin(admin.ModelAdmin):
         'available',
     )
 
-
-# =========================================================
-# LOST & FOUND ADMIN
-# =========================================================
 
 @admin.register(LostFound)
 class LostFoundAdmin(admin.ModelAdmin):
@@ -116,10 +98,6 @@ class LostFoundAdmin(admin.ModelAdmin):
     )
 
 
-# =========================================================
-# MEDICAL CAMP ADMIN
-# =========================================================
-
 @admin.register(MedicalCamp)
 class MedicalCampAdmin(admin.ModelAdmin):
 
@@ -136,4 +114,3 @@ class MedicalCampAdmin(admin.ModelAdmin):
         'address',
         'phone',
     )
-
