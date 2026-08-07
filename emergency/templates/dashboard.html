@@ -3,912 +3,682 @@
 
 <head>
 
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Emergency Dashboard</title>
 
-<title>Smart Emergency Dashboard</title>
+    <style>
 
-<style>
+        /* ================= GLOBAL ================= */
 
-/* ================= GLOBAL ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: "Segoe UI", Arial, sans-serif;
-}
+        body {
+            min-height: 100vh;
+            padding: 25px;
+            color: #1e293b;
 
-body {
-    min-height: 100vh;
-    padding: 25px;
-    color: #1e293b;
+            background:
+                radial-gradient(
+                    circle at 10% 10%,
+                    rgba(99,102,241,.18),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 90% 90%,
+                    rgba(236,72,153,.15),
+                    transparent 30%
+                ),
+                linear-gradient(
+                    135deg,
+                    #f8faff,
+                    #eef2ff,
+                    #fdf2f8
+                );
+        }
 
-    background:
-        radial-gradient(circle at 10% 10%, rgba(99,102,241,.18), transparent 30%),
-        radial-gradient(circle at 90% 90%, rgba(236,72,153,.15), transparent 30%),
-        linear-gradient(135deg, #f8faff, #eef2ff, #fdf2f8);
-}
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
 
-.container {
-    max-width: 1200px;
-    margin: auto;
-}
 
+        /* ================= HEADER ================= */
 
-/* ================= HEADER ================= */
+        .header {
+            position: relative;
+            overflow: hidden;
 
-.header {
-    position: relative;
-    overflow: hidden;
+            padding: 32px 25px;
+            margin-bottom: 28px;
 
-    padding: 32px 25px;
-    margin-bottom: 28px;
+            text-align: center;
+            color: white;
 
-    text-align: center;
-    color: white;
+            border-radius: 25px;
 
-    border-radius: 25px;
+            background:
+                linear-gradient(
+                    135deg,
+                    #312e81,
+                    #4f46e5,
+                    #7c3aed,
+                    #be185d
+                );
 
-    background:
-        linear-gradient(
-            135deg,
-            #312e81,
-            #4f46e5,
-            #7c3aed,
-            #be185d
-        );
+            box-shadow:
+                0 18px 40px rgba(79,70,229,.28);
+        }
 
-    box-shadow:
-        0 18px 40px rgba(79,70,229,.28);
-}
+        .header::before {
+            content: "";
 
-.header::before {
-    content: "";
-    position: absolute;
+            position: absolute;
 
-    width: 180px;
-    height: 180px;
+            width: 180px;
+            height: 180px;
 
-    top: -90px;
-    left: -50px;
+            top: -90px;
+            left: -50px;
 
-    background: rgba(255,255,255,.08);
+            background: rgba(255,255,255,.08);
 
-    border-radius: 50%;
-}
+            border-radius: 50%;
+        }
 
-.header::after {
-    content: "";
-    position: absolute;
+        .header::after {
+            content: "";
 
-    width: 220px;
-    height: 220px;
+            position: absolute;
 
-    bottom: -120px;
-    right: -50px;
+            width: 220px;
+            height: 220px;
 
-    background: rgba(255,255,255,.08);
+            bottom: -120px;
+            right: -50px;
 
-    border-radius: 50%;
-}
+            background: rgba(255,255,255,.08);
 
-.header-icon {
-    position: relative;
-    z-index: 1;
+            border-radius: 50%;
+        }
 
-    font-size: 52px;
-    margin-bottom: 8px;
+        .header-icon {
+            position: relative;
+            z-index: 1;
 
-    animation: pulse 2s infinite;
-}
+            font-size: 52px;
+            margin-bottom: 8px;
 
-.header h1 {
-    position: relative;
-    z-index: 1;
+            animation: pulse 2s infinite;
+        }
 
-    font-size: 31px;
-    margin-bottom: 7px;
-}
+        .header h1 {
+            position: relative;
+            z-index: 1;
 
-.header p {
-    position: relative;
-    z-index: 1;
+            font-size: 31px;
+            margin-bottom: 7px;
+        }
 
-    font-size: 14px;
-    color: #e0e7ff;
-}
+        .header p {
+            position: relative;
+            z-index: 1;
 
+            font-size: 14px;
+            color: #e0e7ff;
+        }
 
-/* ================= SECTION TITLE ================= */
 
-.section-title {
-    text-align: center;
-    margin: 25px 0;
-}
+        /* ================= SECTION TITLE ================= */
 
-.section-title h2 {
-    color: #4338ca;
-    font-size: 24px;
-    margin-bottom: 5px;
-}
+        .section-title {
+            text-align: center;
+            margin: 25px 0;
+        }
 
-.section-title p {
-    color: #64748b;
-    font-size: 13px;
-}
+        .section-title h2 {
+            color: #4338ca;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
 
+        .section-title p {
+            color: #64748b;
+            font-size: 13px;
+        }
 
-/* ================= DASHBOARD CARDS ================= */
 
-.cards {
+        /* ================= DASHBOARD CARDS ================= */
 
-    display: grid;
+        .cards {
+            display: grid;
 
-    grid-template-columns:
-        repeat(3, 1fr);
+            grid-template-columns:
+                repeat(3, 1fr);
 
-    gap: 20px;
-}
+            gap: 20px;
+        }
 
-.card {
+        .card {
+            position: relative;
 
-    position: relative;
+            padding: 24px 18px;
 
-    padding: 24px 18px;
+            text-align: center;
 
-    text-align: center;
+            background:
+                rgba(255,255,255,.85);
 
-    background:
-        rgba(255,255,255,.85);
+            border:
+                1px solid
+                rgba(255,255,255,.8);
 
-    border:
-        1px solid
-        rgba(255,255,255,.8);
+            border-radius: 20px;
 
-    border-radius: 20px;
+            overflow: hidden;
 
-    overflow: hidden;
+            box-shadow:
+                0 10px 30px
+                rgba(30,41,59,.08);
 
-    box-shadow:
-        0 10px 30px
-        rgba(30,41,59,.08);
+            transition:
+                transform .3s,
+                box-shadow .3s;
+        }
 
-    transition:
-        transform .3s,
-        box-shadow .3s;
-}
+        .card:hover {
+            transform:
+                translateY(-8px);
 
-.card:hover {
+            box-shadow:
+                0 18px 35px
+                rgba(30,41,59,.15);
+        }
 
-    transform:
-        translateY(-8px);
+        .card::before {
+            content: "";
 
-    box-shadow:
-        0 18px 35px
-        rgba(30,41,59,.15);
-}
+            position: absolute;
 
-.card::before {
+            top: 0;
+            left: 0;
 
-    content: "";
+            width: 100%;
+            height: 5px;
 
-    position: absolute;
+            background: #6366f1;
+        }
 
-    top: 0;
-    left: 0;
 
-    width: 100%;
-    height: 5px;
+        /* ================= CARD COLORS ================= */
 
-    background: #6366f1;
-}
+        .total::before {
+            background: #6366f1;
+        }
 
+        .ambulance::before {
+            background: #f97316;
+        }
 
-/* ================= CARD COLORS ================= */
+        .pending::before {
+            background: #eab308;
+        }
 
-.total::before {
-    background: #6366f1;
-}
+        .assigned::before {
+            background: #0ea5e9;
+        }
 
-.sos::before {
-    background: #ef4444;
-}
+        .resolved::before {
+            background: #22c55e;
+        }
 
-.ambulance::before {
-    background: #f97316;
-}
+        .available::before {
+            background: #14b8a6;
+        }
 
-.pending::before {
-    background: #eab308;
-}
+        .lost::before {
+            background: #ec4899;
+        }
 
-.assigned::before {
-    background: #0ea5e9;
-}
+        .camp::before {
+            background: #8b5cf6;
+        }
 
-.resolved::before {
-    background: #22c55e;
-}
 
-.available::before {
-    background: #14b8a6;
-}
+        /* ================= ICON COLORS ================= */
 
-.lost::before {
-    background: #ec4899;
-}
+        .total .icon {
+            background: #eef2ff;
+        }
 
-.camp::before {
-    background: #8b5cf6;
-}
+        .ambulance .icon {
+            background: #ffedd5;
+        }
 
+        .pending .icon {
+            background: #fef9c3;
+        }
 
-/* ================= AI PRIORITY CARD COLORS ================= */
+        .assigned .icon {
+            background: #e0f2fe;
+        }
 
-.critical-card::before {
-    background: #ef4444;
-}
+        .resolved .icon {
+            background: #dcfce7;
+        }
 
-.serious-card::before {
-    background: #f97316;
-}
+        .available .icon {
+            background: #ccfbf1;
+        }
 
-.normal-card::before {
-    background: #22c55e;
-}
+        .lost .icon {
+            background: #fce7f3;
+        }
 
+        .camp .icon {
+            background: #ede9fe;
+        }
 
-/* ================= ICON COLORS ================= */
 
-.total .icon {
-    background: #eef2ff;
-}
+        .card .icon {
+            display: inline-flex;
 
-.sos .icon {
-    background: #fee2e2;
-}
+            align-items: center;
+            justify-content: center;
 
-.ambulance .icon {
-    background: #ffedd5;
-}
+            width: 58px;
+            height: 58px;
 
-.pending .icon {
-    background: #fef9c3;
-}
+            margin-bottom: 12px;
 
-.assigned .icon {
-    background: #e0f2fe;
-}
+            border-radius: 16px;
 
-.resolved .icon {
-    background: #dcfce7;
-}
+            font-size: 28px;
+        }
 
-.available .icon {
-    background: #ccfbf1;
-}
+        .card h2 {
+            font-size: 32px;
 
-.lost .icon {
-    background: #fce7f3;
-}
+            color: #1e293b;
 
-.camp .icon {
-    background: #ede9fe;
-}
+            margin-bottom: 6px;
+        }
 
-.critical-card .icon {
-    background: #fee2e2;
-}
+        .card p {
+            color: #64748b;
 
-.serious-card .icon {
-    background: #ffedd5;
-}
+            font-size: 13px;
 
-.normal-card .icon {
-    background: #dcfce7;
-}
+            font-weight: 600;
+        }
 
 
-.card h2 {
+        /* ================= BADGE ================= */
 
-    font-size: 32px;
+        .badge {
+            display: inline-block;
 
-    color: #1e293b;
+            margin-top: 10px;
 
-    margin-bottom: 6px;
-}
+            padding: 5px 12px;
 
-.card p {
+            border-radius: 20px;
 
-    color: #64748b;
+            font-size: 10px;
 
-    font-size: 13px;
+            font-weight: 700;
 
-    font-weight: 600;
-}
+            color: #475569;
 
+            background: #f1f5f9;
+        }
 
-/* ================= BADGE ================= */
 
-.badge {
+        /* ================= AI PRIORITY SECTION ================= */
 
-    display: inline-block;
+        .priority-section {
+            margin-top: 32px;
 
-    margin-top: 10px;
+            padding: 28px;
 
-    padding: 5px 12px;
+            background:
+                rgba(255,255,255,.9);
 
-    border-radius: 20px;
+            border-radius: 24px;
 
-    font-size: 10px;
+            box-shadow:
+                0 10px 30px
+                rgba(30,41,59,.08);
+        }
 
-    font-weight: 700;
+        .priority-title {
+            text-align: center;
 
-    color: #475569;
+            margin-bottom: 24px;
+        }
 
-    background: #f1f5f9;
-}
+        .priority-title h2 {
+            color: #4338ca;
 
+            font-size: 23px;
 
-/* ================= AI PRIORITY SECTION ================= */
+            margin-bottom: 6px;
+        }
 
-.priority-section {
+        .priority-title p {
+            color: #64748b;
 
-    margin-top: 32px;
+            font-size: 13px;
+        }
 
-    padding: 28px;
 
-    background:
-        rgba(255,255,255,.9);
+        /* ================= AI PRIORITY CARD COLORS ================= */
 
-    border-radius: 24px;
+        .critical-card::before {
+            background: #ef4444;
+        }
 
-    box-shadow:
-        0 10px 30px
-        rgba(30,41,59,.08);
-}
+        .serious-card::before {
+            background: #f97316;
+        }
 
-.priority-title {
+        .normal-card::before {
+            background: #22c55e;
+        }
 
-    text-align: center;
+        .critical-card .icon {
+            background: #fee2e2;
+        }
 
-    margin-bottom: 24px;
-}
+        .serious-card .icon {
+            background: #ffedd5;
+        }
 
-.priority-title h2 {
+        .normal-card .icon {
+            background: #dcfce7;
+        }
 
-    color: #4338ca;
 
-    font-size: 23px;
+        /* ================= LOST & FOUND ================= */
 
-    margin-bottom: 6px;
-}
+        .lost-found-section {
+            margin-top: 32px;
 
-.priority-title p {
+            padding: 28px;
 
-    color: #64748b;
+            background:
+                rgba(255,255,255,.9);
 
-    font-size: 13px;
-}
+            border-radius: 24px;
 
+            box-shadow:
+                0 10px 30px
+                rgba(30,41,59,.08);
+        }
 
-/* ================= EMERGENCY LOCATION ================= */
+        .lost-found-title {
+            text-align: center;
 
-.location-section {
+            margin-bottom: 24px;
+        }
 
-    margin-top: 32px;
+        .lost-found-title h2 {
+            color: #db2777;
 
-    padding: 28px;
+            font-size: 23px;
 
-    background:
-        rgba(255,255,255,.9);
+            margin-bottom: 6px;
+        }
 
-    border-radius: 24px;
+        .lost-found-title p {
+            color: #64748b;
 
-    box-shadow:
-        0 10px 30px
-        rgba(30,41,59,.08);
-}
+            font-size: 13px;
+        }
 
-.location-title {
+        .lost-found-list {
+            display: grid;
 
-    text-align: center;
+            grid-template-columns:
+                repeat(
+                    auto-fit,
+                    minmax(250px,1fr)
+                );
 
-    margin-bottom: 24px;
-}
+            gap: 18px;
+        }
 
-.location-title h2 {
+        .person-card {
+            padding: 20px;
 
-    color: #4338ca;
+            text-align: center;
 
-    font-size: 23px;
+            background:
+                linear-gradient(
+                    135deg,
+                    #fff1f2,
+                    #fdf2f8
+                );
 
-    margin-bottom: 6px;
-}
+            border:
+                1px solid
+                #fbcfe8;
 
-.location-title p {
+            border-radius: 18px;
 
-    color: #64748b;
+            transition: .3s;
+        }
 
-    font-size: 13px;
-}
+        .person-card:hover {
+            transform:
+                translateY(-5px);
 
-.location-list {
+            box-shadow:
+                0 12px 25px
+                rgba(219,39,119,.12);
+        }
 
-    display: grid;
+        .person-card h3 {
+            color: #9d174d;
 
-    grid-template-columns:
-        repeat(
-            auto-fit,
-            minmax(280px,1fr)
-        );
+            font-size: 19px;
 
-    gap: 18px;
-}
+            margin-bottom: 8px;
+        }
 
-.location-card {
+        .person-card p {
+            color: #64748b;
 
-    padding: 20px;
+            font-size: 12px;
 
-    background: #f8fafc;
+            margin: 7px 0;
+        }
 
-    border:
-        1px solid
-        #e2e8f0;
+        .report-badge {
+            display: inline-block;
 
-    border-radius: 17px;
+            margin-top: 10px;
 
-    transition: .3s;
-}
+            padding: 6px 14px;
 
-.location-card:hover {
+            border-radius: 20px;
 
-    transform:
-        translateY(-5px);
+            color: white;
 
-    box-shadow:
-        0 12px 25px
-        rgba(30,41,59,.10);
-}
+            background: #db2777;
 
-.location-header {
+            font-size: 10px;
 
-    display: flex;
+            font-weight: 700;
+        }
 
-    align-items: center;
+        .found-badge {
+            background: #16a34a;
+        }
 
-    justify-content: space-between;
 
-    gap: 10px;
+        /* ================= EMPTY MESSAGE ================= */
 
-    margin-bottom: 15px;
-}
+        .no-data {
+            text-align: center;
 
-.request-type {
+            padding: 28px;
 
-    font-size: 15px;
+            color: #64748b;
 
-    font-weight: 700;
+            background: #f8fafc;
 
-    color: #1e293b;
-}
+            border-radius: 15px;
 
-.request-badge {
+            font-size: 13px;
 
-    padding: 5px 11px;
+            grid-column: 1 / -1;
+        }
 
-    border-radius: 20px;
 
-    font-size: 10px;
+        /* ================= QUICK ACTIONS ================= */
 
-    font-weight: 700;
+        .actions {
+            margin-top: 32px;
 
-    color: white;
+            padding: 25px;
 
-    background: #ef4444;
-}
+            text-align: center;
 
-.location-card.ambulance-request .request-badge {
+            background:
+                rgba(255,255,255,.9);
 
-    background: #f97316;
-}
+            border-radius: 22px;
 
-.location-info {
+            box-shadow:
+                0 10px 30px
+                rgba(30,41,59,.08);
+        }
 
-    margin-bottom: 15px;
-}
+        .actions h3 {
+            color: #4338ca;
 
-.location-info p {
+            margin-bottom: 17px;
+        }
 
-    color: #64748b;
+        .action-buttons {
+            display: flex;
 
-    font-size: 12px;
+            justify-content: center;
 
-    margin: 8px 0;
-}
+            gap: 14px;
 
-.location-info strong {
+            flex-wrap: wrap;
+        }
 
-    color: #1e293b;
-}
+        .action-btn {
+            padding: 11px 22px;
 
+            border-radius: 25px;
 
-/* ================= PRIORITY BADGES ================= */
+            text-decoration: none;
 
-.priority-badge {
+            color: white;
 
-    display: inline-block;
+            font-size: 13px;
 
-    padding: 5px 12px;
+            font-weight: 700;
 
-    border-radius: 20px;
+            transition: .3s;
+        }
 
-    font-size: 11px;
+        .action-btn:hover {
+            transform:
+                translateY(-3px)
+                scale(1.03);
+        }
 
-    font-weight: 800;
-}
+        .home-btn {
+            background:
+                linear-gradient(
+                    135deg,
+                    #4f46e5,
+                    #7c3aed
+                );
+        }
 
-.priority-critical {
+        .admin-btn {
+            background:
+                linear-gradient(
+                    135deg,
+                    #0f172a,
+                    #334155
+                );
+        }
 
-    color: #991b1b;
 
-    background: #fee2e2;
+        /* ================= FOOTER ================= */
 
-    border: 1px solid #fecaca;
-}
+        footer {
+            text-align: center;
 
-.priority-serious {
+            margin-top: 25px;
 
-    color: #9a3412;
+            color: #64748b;
 
-    background: #ffedd5;
+            font-size: 12px;
+        }
 
-    border: 1px solid #fed7aa;
-}
 
-.priority-normal {
+        /* ================= ANIMATION ================= */
 
-    color: #166534;
+        @keyframes pulse {
 
-    background: #dcfce7;
+            0%, 100% {
+                transform: scale(1);
+            }
 
-    border: 1px solid #bbf7d0;
-}
+            50% {
+                transform: scale(1.08);
+            }
 
+        }
 
-.map-btn {
 
-    display: block;
+        /* ================= RESPONSIVE ================= */
 
-    width: 100%;
+        @media (max-width: 850px) {
 
-    padding: 11px;
+            .cards {
+                grid-template-columns:
+                    repeat(2,1fr);
+            }
 
-    text-align: center;
+        }
 
-    text-decoration: none;
+        @media (max-width: 550px) {
 
-    color: white;
+            body {
+                padding: 15px 10px;
+            }
 
-    font-size: 12px;
+            .cards {
+                grid-template-columns: 1fr;
+            }
 
-    font-weight: 700;
+            .header h1 {
+                font-size: 24px;
+            }
 
-    border-radius: 11px;
+            .priority-section,
+            .lost-found-section {
+                padding: 20px 15px;
+            }
 
-    background:
-        linear-gradient(
-            135deg,
-            #4f46e5,
-            #7c3aed
-        );
+        }
 
-    transition: .3s;
-}
-
-.map-btn:hover {
-
-    transform:
-        translateY(-2px);
-
-    box-shadow:
-        0 8px 18px
-        rgba(79,70,229,.25);
-}
-
-.no-location {
-
-    text-align: center;
-
-    padding: 28px;
-
-    color: #64748b;
-
-    background: #f8fafc;
-
-    border-radius: 15px;
-
-    font-size: 13px;
-}
-
-
-/* ================= LOST & FOUND ================= */
-
-.lost-found-section {
-
-    margin-top: 32px;
-
-    padding: 28px;
-
-    background: rgba(255,255,255,.9);
-
-    border-radius: 24px;
-
-    box-shadow:
-        0 10px 30px
-        rgba(30,41,59,.08);
-}
-
-.lost-found-title {
-
-    text-align: center;
-
-    margin-bottom: 24px;
-}
-
-.lost-found-title h2 {
-
-    color: #db2777;
-
-    font-size: 23px;
-
-    margin-bottom: 6px;
-}
-
-.lost-found-title p {
-
-    color: #64748b;
-
-    font-size: 13px;
-}
-
-.lost-found-list {
-
-    display: grid;
-
-    grid-template-columns:
-        repeat(
-            auto-fit,
-            minmax(250px,1fr)
-        );
-
-    gap: 18px;
-}
-
-.person-card {
-
-    padding: 20px;
-
-    text-align: center;
-
-    background:
-        linear-gradient(
-            135deg,
-            #fff1f2,
-            #fdf2f8
-        );
-
-    border:
-        1px solid
-        #fbcfe8;
-
-    border-radius: 18px;
-
-    transition: .3s;
-}
-
-.person-card:hover {
-
-    transform:
-        translateY(-5px);
-
-    box-shadow:
-        0 12px 25px
-        rgba(219,39,119,.12);
-}
-
-.person-card h3 {
-
-    color: #9d174d;
-
-    font-size: 19px;
-
-    margin-bottom: 8px;
-}
-
-.person-card p {
-
-    color: #64748b;
-
-    font-size: 12px;
-
-    margin: 7px 0;
-}
-
-.report-badge {
-
-    display: inline-block;
-
-    margin-top: 10px;
-
-    padding: 6px 14px;
-
-    border-radius: 20px;
-
-    color: white;
-
-    background: #db2777;
-
-    font-size: 10px;
-
-    font-weight: 700;
-}
-
-.found-badge {
-
-    background: #16a34a;
-}
-
-
-/* ================= QUICK ACTIONS ================= */
-
-.actions {
-
-    margin-top: 32px;
-
-    padding: 25px;
-
-    text-align: center;
-
-    background:
-        rgba(255,255,255,.9);
-
-    border-radius: 22px;
-
-    box-shadow:
-        0 10px 30px
-        rgba(30,41,59,.08);
-}
-
-.actions h3 {
-
-    color: #4338ca;
-
-    margin-bottom: 17px;
-}
-
-.action-buttons {
-
-    display: flex;
-
-    justify-content: center;
-
-    gap: 14px;
-
-    flex-wrap: wrap;
-}
-
-.action-btn {
-
-    padding: 11px 22px;
-
-    border-radius: 25px;
-
-    text-decoration: none;
-
-    color: white;
-
-    font-size: 13px;
-
-    font-weight: 700;
-
-    transition: .3s;
-}
-
-.action-btn:hover {
-
-    transform:
-        translateY(-3px)
-        scale(1.03);
-}
-
-.home-btn {
-
-    background:
-        linear-gradient(
-            135deg,
-            #4f46e5,
-            #7c3aed
-        );
-
-}
-
-.admin-btn {
-
-    background:
-        linear-gradient(
-            135deg,
-            #0f172a,
-            #334155
-        );
-
-}
-
-
-/* ================= FOOTER ================= */
-
-footer {
-
-    text-align: center;
-
-    margin-top: 25px;
-
-    color: #64748b;
-
-    font-size: 12px;
-}
-
-
-/* ================= ANIMATION ================= */
-
-@keyframes pulse {
-
-    0%, 100% {
-        transform: scale(1);
-    }
-
-    50% {
-        transform: scale(1.08);
-    }
-
-}
-
-
-/* ================= RESPONSIVE ================= */
-
-@media (max-width: 850px) {
-
-    .cards {
-        grid-template-columns: repeat(2,1fr);
-    }
-
-}
-
-@media (max-width: 550px) {
-
-    body {
-        padding: 15px 10px;
-    }
-
-    .cards {
-        grid-template-columns: 1fr;
-    }
-
-    .header h1 {
-        font-size: 24px;
-    }
-
-    .location-section,
-    .priority-section,
-    .lost-found-section {
-        padding: 20px 15px;
-    }
-
-}
-
-</style>
+    </style>
 
 </head>
 
@@ -918,322 +688,226 @@ footer {
 <div class="container">
 
 
-<!-- ================= HEADER ================= -->
+    <!-- ================= HEADER ================= -->
 
-<div class="header">
+    <div class="header">
 
-    <div class="header-icon">
-        🚨
-    </div>
-
-    <h1>
-        Smart Emergency Response Dashboard
-    </h1>
-
-    <p>
-        Kumbh Mela Smart Emergency Assistance System
-    </p>
-
-</div>
-
-
-<!-- ================= TITLE ================= -->
-
-<div class="section-title">
-
-    <h2>
-        📊 Live Emergency Overview
-    </h2>
-
-    <p>
-        Real-time monitoring of emergency services
-    </p>
-
-</div>
-
-
-<!-- ================= DASHBOARD CARDS ================= -->
-
-<div class="cards">
-
-
-    <div class="card total">
-
-        <div class="icon">
-            📊
-        </div>
-
-        <h2>
-            {{ total_requests }}
-        </h2>
-
-        <p>
-            Total Emergency Requests
-        </p>
-
-        <span class="badge">
-            All Requests
-        </span>
-
-    </div>
-
-
-    <div class="card sos">
-
-        <div class="icon">
+        <div class="header-icon">
             🚨
         </div>
 
-        <h2>
-            {{ sos_requests }}
-        </h2>
+        <h1>
+            Smart Emergency Response Dashboard
+        </h1>
 
         <p>
-            SOS Requests
-        </p>
-
-        <span class="badge">
-            Emergency Alerts
-        </span>
-
-    </div>
-
-
-    <div class="card ambulance">
-
-        <div class="icon">
-            🚑
-        </div>
-
-        <h2>
-            {{ ambulance_requests }}
-        </h2>
-
-        <p>
-            Ambulance Requests
-        </p>
-
-        <span class="badge">
-            Medical Assistance
-        </span>
-
-    </div>
-
-
-    <div class="card pending">
-
-        <div class="icon">
-            ⏳
-        </div>
-
-        <h2>
-            {{ pending_requests }}
-        </h2>
-
-        <p>
-            Pending Requests
-        </p>
-
-        <span class="badge">
-            Waiting
-        </span>
-
-    </div>
-
-
-    <div class="card assigned">
-
-        <div class="icon">
-            🚑
-        </div>
-
-        <h2>
-            {{ assigned_requests }}
-        </h2>
-
-        <p>
-            Assigned Requests
-        </p>
-
-        <span class="badge">
-            In Progress
-        </span>
-
-    </div>
-
-
-    <div class="card resolved">
-
-        <div class="icon">
-            ✅
-        </div>
-
-        <h2>
-            {{ resolved_requests }}
-        </h2>
-
-        <p>
-            Resolved Requests
-        </p>
-
-        <span class="badge">
-            Completed
-        </span>
-
-    </div>
-
-
-    <div class="card available">
-
-        <div class="icon">
-            🚑
-        </div>
-
-        <h2>
-            {{ available_ambulances }} /
-            {{ total_ambulances }}
-        </h2>
-
-        <p>
-            Available Ambulances
-        </p>
-
-        <span class="badge">
-            Available / Total
-        </span>
-
-    </div>
-
-
-    <div class="card lost">
-
-        <div class="icon">
-            👤🔍
-        </div>
-
-        <h2>
-            {{ lost_found_reports }}
-        </h2>
-
-        <p>
-            Lost & Found Reports
-        </p>
-
-        <span class="badge">
-            Reports
-        </span>
-
-    </div>
-
-
-    <div class="card camp">
-
-        <div class="icon">
-            🏥
-        </div>
-
-        <h2>
-            {{ medical_camps_count }}
-        </h2>
-
-        <p>
-            Medical Camps
-        </p>
-
-        <span class="badge">
-            Active Camps
-        </span>
-
-    </div>
-
-</div>
-
-
-<!-- ================= AI EMERGENCY PRIORITY ================= -->
-
-<div class="priority-section">
-
-    <div class="priority-title">
-
-        <h2>
-            🤖 AI Emergency Priority Detection
-        </h2>
-
-        <p>
-            AI-based analysis helps administrators identify
-            emergencies that require immediate attention.
+            Kumbh Mela Smart Emergency Assistance System
         </p>
 
     </div>
 
+
+    <!-- ================= TITLE ================= -->
+
+    <div class="section-title">
+
+        <h2>
+            📊 Live Emergency Overview
+        </h2>
+
+        <p>
+            Real-time monitoring of emergency services
+        </p>
+
+    </div>
+
+
+    <!-- ================= DASHBOARD CARDS ================= -->
 
     <div class="cards">
 
 
-        <!-- ================= CRITICAL ================= -->
+        <!-- TOTAL REQUESTS -->
 
-        <div class="card critical-card">
+        <div class="card total">
 
             <div class="icon">
-                🔴
+                📊
             </div>
 
             <h2>
-                {{ critical_requests }}
+                {{ total_requests }}
             </h2>
 
             <p>
-                Critical Emergencies
+                Total Emergency Requests
             </p>
 
             <span class="badge">
-                Immediate Attention
+                All Requests
             </span>
 
         </div>
 
 
-        <!-- ================= SERIOUS ================= -->
+        <!-- AMBULANCE REQUESTS -->
 
-        <div class="card serious-card">
+        <div class="card ambulance">
 
             <div class="icon">
-                🟠
+                🚑
             </div>
 
             <h2>
-                {{ serious_requests }}
+                {{ ambulance_requests }}
             </h2>
 
             <p>
-                Serious Emergencies
+                Ambulance Requests
             </p>
 
             <span class="badge">
-                High Priority
+                Medical Assistance
             </span>
 
         </div>
 
 
-        <!-- ================= NORMAL ================= -->
+        <!-- PENDING REQUESTS -->
 
-        <div class="card normal-card">
+        <div class="card pending">
 
             <div class="icon">
-                🟢
+                ⏳
             </div>
 
             <h2>
-                {{ normal_requests }}
+                {{ pending_requests }}
             </h2>
 
             <p>
-                Normal Emergencies
+                Pending Requests
             </p>
 
             <span class="badge">
-                Standard Priority
+                Waiting
+            </span>
+
+        </div>
+
+
+        <!-- ASSIGNED REQUESTS -->
+
+        <div class="card assigned">
+
+            <div class="icon">
+                🚑
+            </div>
+
+            <h2>
+                {{ assigned_requests }}
+            </h2>
+
+            <p>
+                Assigned Requests
+            </p>
+
+            <span class="badge">
+                In Progress
+            </span>
+
+        </div>
+
+
+        <!-- RESOLVED REQUESTS -->
+
+        <div class="card resolved">
+
+            <div class="icon">
+                ✅
+            </div>
+
+            <h2>
+                {{ resolved_requests }}
+            </h2>
+
+            <p>
+                Resolved Requests
+            </p>
+
+            <span class="badge">
+                Completed
+            </span>
+
+        </div>
+
+
+        <!-- AVAILABLE AMBULANCES -->
+
+        <div class="card available">
+
+            <div class="icon">
+                🚑
+            </div>
+
+            <h2>
+                {{ available_ambulances }}
+                /
+                {{ total_ambulances }}
+            </h2>
+
+            <p>
+                Available Ambulances
+            </p>
+
+            <span class="badge">
+                Available / Total
+            </span>
+
+        </div>
+
+
+        <!-- LOST & FOUND REPORTS -->
+
+        <div class="card lost">
+
+            <div class="icon">
+                👤🔍
+            </div>
+
+            <h2>
+                {{ lost_found_reports }}
+            </h2>
+
+            <p>
+                Lost & Found Reports
+            </p>
+
+            <span class="badge">
+                Reports
+            </span>
+
+        </div>
+
+
+        <!-- MEDICAL CAMPS -->
+
+        <div class="card camp">
+
+            <div class="icon">
+                🏥
+            </div>
+
+            <h2>
+                {{ medical_camps_count }}
+            </h2>
+
+            <p>
+                Medical Camps
+            </p>
+
+            <span class="badge">
+                Active Camps
             </span>
 
         </div>
@@ -1241,377 +915,237 @@ footer {
 
     </div>
 
-</div>
+
+    <!-- ================= AI EMERGENCY PRIORITY ================= -->
+
+    <div class="priority-section">
+
+        <div class="priority-title">
+
+            <h2>
+                🤖 AI Emergency Priority Detection
+            </h2>
+
+            <p>
+                AI-based analysis helps administrators identify
+                emergencies that require immediate attention.
+            </p>
+
+        </div>
 
 
-<!-- ================= EMERGENCY LOCATIONS ================= -->
-
-<div class="location-section">
-
-    <div class="location-title">
-
-        <h2>
-            📍 Emergency Request Locations
-        </h2>
-
-        <p>
-            Live locations received from Ambulance requests
-        </p>
-
-    </div>
+        <div class="cards">
 
 
-    <div class="location-list">
+            <!-- CRITICAL -->
 
+            <div class="card critical-card">
 
-        {% for emergency in emergency_locations %}
-
-
-        <div class="location-card
-        {% if emergency.request_type == 'Ambulance' %}
-        ambulance-request
-        {% endif %}">
-
-
-            <div class="location-header">
-
-
-                <div class="request-type">
-
-                    {% if emergency.request_type == 'SOS' %}
-
-                        🚨 SOS Emergency
-
-                    {% else %}
-
-                        🚑 Ambulance Request
-
-                    {% endif %}
-
+                <div class="icon">
+                    🔴
                 </div>
 
+                <h2>
+                    {{ critical_requests }}
+                </h2>
 
-                <span class="request-badge">
+                <p>
+                    Critical Emergencies
+                </p>
 
-                    {{ emergency.status }}
-
+                <span class="badge">
+                    Immediate Attention
                 </span>
 
+            </div>
+
+
+            <!-- SERIOUS -->
+
+            <div class="card serious-card">
+
+                <div class="icon">
+                    🟠
+                </div>
+
+                <h2>
+                    {{ serious_requests }}
+                </h2>
+
+                <p>
+                    Serious Emergencies
+                </p>
+
+                <span class="badge">
+                    High Priority
+                </span>
 
             </div>
 
 
-            <div class="location-info">
+            <!-- NORMAL -->
+
+            <div class="card normal-card">
+
+                <div class="icon">
+                    🟢
+                </div>
+
+                <h2>
+                    {{ normal_requests }}
+                </h2>
+
+                <p>
+                    Normal Emergencies
+                </p>
+
+                <span class="badge">
+                    Standard Priority
+                </span>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= LOST & FOUND ================= -->
+
+    <div class="lost-found-section">
+
+
+        <div class="lost-found-title">
+
+            <h2>
+                👤 Lost & Found Person Reports
+            </h2>
+
+            <p>
+                Details of people reported as lost or found
+            </p>
+
+        </div>
+
+
+        <div class="lost-found-list">
+
+
+            {% for person in lost_found_people %}
+
+
+            <div class="person-card">
+
+
+                <h3>
+                    {{ person.person_name }}
+                </h3>
 
 
                 <p>
-
-                    👤
-
-                    <strong>Name:</strong>
-
-                    {{ emergency.name }}
-
+                    🎂
+                    <strong>Age:</strong>
+                    {{ person.age }}
                 </p>
 
 
                 <p>
-
-                    📞
-
-                    <strong>Phone:</strong>
-
-                    {{ emergency.phone }}
-
+                    📍
+                    <strong>Location:</strong>
+                    {{ person.location }}
                 </p>
 
 
-                <!-- ================= EMERGENCY DESCRIPTION ================= -->
-
                 <p>
-
                     📝
-
-                    <strong>Emergency:</strong>
-
-                    {{ emergency.description }}
-
+                    <strong>Description:</strong>
+                    {{ person.description }}
                 </p>
 
 
-                <!-- ================= AI PRIORITY ================= -->
+                {% if person.report_type == "Lost" %}
 
-                <p>
+                    <span class="report-badge">
+                        🔴 Lost Person
+                    </span>
 
-                    🤖
+                {% else %}
 
-                    <strong>AI Priority:</strong>
+                    <span class="report-badge found-badge">
+                        🟢 Found Person
+                    </span>
 
-                    {% if emergency.priority == 'Critical' %}
-
-                        <span class="priority-badge priority-critical">
-
-                            🔴 Critical
-
-                        </span>
-
-                    {% elif emergency.priority == 'Serious' %}
-
-                        <span class="priority-badge priority-serious">
-
-                            🟠 Serious
-
-                        </span>
-
-                    {% else %}
-
-                        <span class="priority-badge priority-normal">
-
-                            🟢 Normal
-
-                        </span>
-
-                    {% endif %}
-
-                </p>
-
-
-                <p>
-
-                    📍
-
-                    <strong>Latitude:</strong>
-
-                    {{ emergency.latitude }}
-
-                </p>
-
-
-                <p>
-
-                    📍
-
-                    <strong>Longitude:</strong>
-
-                    {{ emergency.longitude }}
-
-                </p>
+                {% endif %}
 
 
             </div>
+
+
+            {% empty %}
+
+
+            <div class="no-data">
+
+                👤 No Lost & Found reports available yet.
+
+                <br><br>
+
+                When a user submits a Lost or Found Person report,
+                the details will appear here.
+
+            </div>
+
+
+            {% endfor %}
+
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= QUICK ACTIONS ================= -->
+
+    <div class="actions">
+
+        <h3>
+            ⚡ Quick Actions
+        </h3>
+
+
+        <div class="action-buttons">
 
 
             <a
-
-                href="https://www.google.com/maps?q={{ emergency.latitude }},{{ emergency.longitude }}"
-
-                target="_blank"
-
-                class="map-btn"
-
+                href="/"
+                class="action-btn home-btn"
             >
+                🏠 Emergency Portal
+            </a>
 
-                🗺️ View Location on Google Maps
 
+            <a
+                href="/admin/"
+                class="action-btn admin-btn"
+            >
+                ⚙️ Admin Panel
             </a>
 
 
         </div>
 
-
-        {% empty %}
-
-
-        <div class="no-location">
-
-            📍 No emergency locations available yet.
-
-            <br><br>
-
-            When a user sends an Ambulance request,
-
-            their location will appear here.
-
-        </div>
-
-
-        {% endfor %}
-
-
-    </div>
-
-</div>
-
-
-<!-- ================= LOST & FOUND ================= -->
-
-<div class="lost-found-section">
-
-
-    <div class="lost-found-title">
-
-        <h2>
-            👤 Lost & Found Person Reports
-        </h2>
-
-        <p>
-            Details of people reported as lost or found
-        </p>
-
     </div>
 
 
-    <div class="lost-found-list">
+    <!-- ================= FOOTER ================= -->
 
+    <footer>
 
-        {% for person in lost_found_people %}
+        © 2026 Kumbh Mela Emergency Portal |
+        Smart Emergency Assistance System
 
-
-        <div class="person-card">
-
-
-            <h3>
-
-                {{ person.person_name }}
-
-            </h3>
-
-
-            <p>
-
-                🎂
-
-                <strong>Age:</strong>
-
-                {{ person.age }}
-
-            </p>
-
-
-            <p>
-
-                📍
-
-                <strong>Location:</strong>
-
-                {{ person.location }}
-
-            </p>
-
-
-            <p>
-
-                📝
-
-                <strong>Description:</strong>
-
-                {{ person.description }}
-
-            </p>
-
-
-            {% if person.report_type == "Lost" %}
-
-
-            <span class="report-badge">
-
-                🔴 Lost Person
-
-            </span>
-
-
-            {% else %}
-
-
-            <span class="report-badge found-badge">
-
-                🟢 Found Person
-
-            </span>
-
-
-            {% endif %}
-
-
-        </div>
-
-
-        {% empty %}
-
-
-        <div class="no-location">
-
-            👤 No Lost & Found reports available yet.
-
-            <br><br>
-
-            When a user submits a Lost or Found Person report,
-
-            the details will appear here.
-
-        </div>
-
-
-        {% endfor %}
-
-
-    </div>
-
-</div>
-
-
-<!-- ================= QUICK ACTIONS ================= -->
-
-<div class="actions">
-
-    <h3>
-        ⚡ Quick Actions
-    </h3>
-
-
-    <div class="action-buttons">
-
-
-        <a
-
-            href="/"
-
-            class="action-btn home-btn"
-
-        >
-
-            🏠 Emergency Portal
-
-        </a>
-
-
-        <a
-
-            href="/admin/"
-
-            class="action-btn admin-btn"
-
-        >
-
-            ⚙️ Admin Panel
-
-        </a>
-
-
-    </div>
-
-</div>
-
-
-<!-- ================= FOOTER ================= -->
-
-<footer>
-
-    © 2026 Kumbh Mela Emergency Portal |
-
-    Smart Emergency Assistance System
-
-</footer>
+    </footer>
 
 
 </div>
